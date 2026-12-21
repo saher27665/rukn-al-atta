@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rukn Al-Ataa Trading & Investment Co. LLC — Muscat, Oman</title>
-<meta name="description" content="Rukn Al-Ataa Trading & Investment Co. LLC — Construction, building materials, recycling, logistics, housewares and industrial services in the Sultanate of Oman.">
+<meta name="description" content="Rukn Al-Ataa Trading & Investment Co. LLC — CR 1638131 — Construction, building materials, recycling, logistics, housewares and industrial services in the Sultanate of Oman.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="icon" type="image/jpeg" href="logo.jpeg">
@@ -226,13 +226,37 @@ html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
 .sector h3{font-size:1.05rem;margin-bottom:5px;color:var(--plum-3)}
 .sector p{font-size:.76rem;color:var(--muted);line-height:1.6;margin-bottom:10px}
 .sector .code{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.16em;color:var(--gold-3);text-transform:uppercase}
+
+/* SERVICES (includes sector-level services) */
 .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .service{display:flex;gap:20px;background:var(--white);border:1px solid var(--line);padding:26px;transition:.35s;position:relative;overflow:hidden}
 .service:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
-.service .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1;min-width:52px}
-.service h3{font-size:1.15rem;margin-bottom:8px;color:var(--plum-3)}
-.service p{font-size:.84rem;color:var(--muted);line-height:1.75;margin-bottom:12px}
-.service .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-2);background:var(--stone-2);padding:5px 12px;border:1px solid var(--line)}
+.service .num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1;min-width:48px}
+.service h3{font-size:1.1rem;margin-bottom:8px;color:var(--plum-3)}
+.service p{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.service .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-2);background:var(--stone-2);padding:5px 12px;border:1px solid var(--line);margin-right:6px}
+
+/* PRODUCTS — grouped by CR activity */
+.prod-groups{display:flex;flex-direction:column;gap:48px}
+.prod-group{position:relative}
+.prod-group-head{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:18px 24px;margin-bottom:22px;
+  background:linear-gradient(135deg,var(--plum),var(--plum-3));
+  color:var(--stone);
+  border-left:4px solid var(--gold);
+  position:relative;overflow:hidden;
+}
+html[dir="rtl"] .prod-group-head{border-left:none;border-right:4px solid var(--gold)}
+.prod-group-head::after{content:attr(data-code);position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  font-family:'JetBrains Mono',monospace;font-size:2.6rem;font-weight:700;color:rgba(230,201,136,.14);letter-spacing:.05em;pointer-events:none}
+.prod-group-head h3{font-size:1.5rem;color:var(--stone);line-height:1.05;position:relative;z-index:2}
+.prod-group-head h3 em{font-style:italic;color:var(--gold-2)}
+.prod-group-head .pg-code{
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold-2);position:relative;z-index:2;white-space:nowrap;
+}
+.prod-group .products-grid{grid-template-columns:repeat(2,1fr);gap:22px}
 .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
 .product{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column}
 .product:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--line-gold)}
@@ -245,6 +269,7 @@ html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
 .product p{font-size:.8rem;color:var(--muted);line-height:1.65;margin-bottom:14px;flex:1}
 .product .p-meta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-3)}
 .product .p-meta i{color:var(--rose)}
+
 .import-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .import-card{background:rgba(246,242,235,.07);border:1px solid rgba(230,201,136,.4);padding:32px;position:relative;overflow:hidden;transition:.35s}
 .import-card:hover{background:rgba(246,242,235,.12);transform:translateY(-4px)}
@@ -389,6 +414,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   .foot-grid{grid-template-columns:1fr 1fr}
   nav.main-nav{display:none}
   .menu-btn{display:flex}
+  .prod-group .products-grid{grid-template-columns:1fr}
 }
 @media(max-width:720px){
   .topbar{padding:8px 16px;justify-content:center;text-align:center;font-size:.5rem;gap:4px}
@@ -493,6 +519,11 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   .service h3{font-size:1.05rem}
   .service p{font-size:.8rem}
   .products-grid{grid-template-columns:1fr;gap:16px}
+  .prod-group .products-grid{grid-template-columns:1fr}
+  .prod-group-head{padding:14px 18px;gap:12px;flex-direction:column;align-items:flex-start}
+  .prod-group-head h3{font-size:1.15rem}
+  .prod-group-head .pg-code{font-size:.5rem;letter-spacing:.14em}
+  .prod-group-head::after{font-size:1.8rem;right:14px}
   .home-sector{aspect-ratio:4/3.4}
   .home-sector h4{font-size:1rem}
   .timeline{grid-template-columns:1fr;gap:14px}
@@ -566,10 +597,10 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- TOP BAR -->
+<!-- TOP BAR — CR public -->
 <div class="topbar">
   <div class="tb-left">
-    <span><span class="dot"></span> <span data-i18n="top.cr">Active Company · Oman</span></span>
+    <span><span class="dot"></span> <span data-i18n="top.cr">CR No. 1638131 · Active</span></span>
     <span data-i18n="top.loc">Alhamrya · Muscat · Sultanate of Oman</span>
   </div>
   <div class="tb-right">
@@ -648,8 +679,8 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
           <a onclick="go('contact')" class="btn btn-outline-light" data-i18n="hero.cta2">Contact Us</a>
         </div>
         <div class="cine-meta">
-          <span><i class="fas fa-certificate"></i> <span data-i18n="hero.t1"><b>Limited Liability</b></span></span>
-          <span><i class="fas fa-check-circle"></i> <span data-i18n="hero.t2"><b>Active</b> · Licensed</span></span>
+          <span><i class="fas fa-certificate"></i> <span data-i18n="hero.t1">CR <b>1638131</b></span></span>
+          <span><i class="fas fa-check-circle"></i> <span data-i18n="hero.t2"><b>Active</b> · Valid to 2030</span></span>
           <span><i class="fas fa-map-marker-alt"></i> <span data-i18n="hero.t3"><b>Muscat</b>, Oman</span></span>
           <span><i class="fas fa-coins"></i> <span data-i18n="hero.t4">Capital <b>OMR 5,000</b></span></span>
         </div>
@@ -676,46 +707,24 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <div class="who-grid">
         <div class="who-visual">
           <div class="who-photo-main">
-            <img src="images/who-we-are.png" alt="Rukn Al-Ataa — Construction in Oman" onerror="this.onerror=null;this.src='images/who-we-are.jpg'">
+            <img src="images/who-we-are.png" alt="Rukn Al-Ataa — Construction in Oman">
           </div>
           <div class="who-plaque">
             <div class="num">2025</div>
             <div class="lbl" data-i18n="ed.badge">Established in Muscat</div>
           </div>
         </div>
-
         <div class="who-copy">
-          <div class="eyebrow-row">
-            <span class="bar"></span>
-            <span data-i18n="ed.label">WHO WE ARE</span>
-          </div>
+          <div class="eyebrow-row"><span class="bar"></span><span data-i18n="ed.label">WHO WE ARE</span></div>
           <h3 data-i18n="ed.title">Built in Oman. <em>Trusted across sectors.</em></h3>
-          <p data-i18n="ed.p1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.</p>
-          <p data-i18n="ed.p2">Established in <strong>2025</strong> and officially registered in <strong>January 2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth.</p>
-
+          <p data-i18n="ed.p1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.</p>
+          <p data-i18n="ed.p2">Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth.</p>
           <div class="who-ledger">
-            <div class="ledger-row">
-              <span class="lr-idx">01</span>
-              <span class="lr-k" data-i18n="f.legal">Legal Form</span>
-              <span class="lr-v" data-i18n="f.legalV">Limited Liability Company</span>
-            </div>
-            <div class="ledger-row">
-              <span class="lr-idx">02</span>
-              <span class="lr-k" data-i18n="f.status">Status</span>
-              <span class="lr-v" data-i18n="f.statusV">Active · Licensed</span>
-            </div>
-            <div class="ledger-row">
-              <span class="lr-idx">03</span>
-              <span class="lr-k" data-i18n="f.cap">Capital</span>
-              <span class="lr-v">OMR 5,000</span>
-            </div>
-            <div class="ledger-row">
-              <span class="lr-idx">04</span>
-              <span class="lr-k" data-i18n="f.hq">Headquarter</span>
-              <span class="lr-v" data-i18n="f.hqV">Alhamrya, Muscat</span>
-            </div>
+            <div class="ledger-row"><span class="lr-idx">01</span><span class="lr-k" data-i18n="f.legal">Legal Form</span><span class="lr-v" data-i18n="f.legalV">Limited Liability Company</span></div>
+            <div class="ledger-row"><span class="lr-idx">02</span><span class="lr-k" data-i18n="f.status">Status</span><span class="lr-v" data-i18n="f.statusV">Active · Valid to 2030</span></div>
+            <div class="ledger-row"><span class="lr-idx">03</span><span class="lr-k" data-i18n="f.cap">Capital</span><span class="lr-v">OMR 5,000</span></div>
+            <div class="ledger-row"><span class="lr-idx">04</span><span class="lr-k" data-i18n="f.hq">Headquarter</span><span class="lr-v" data-i18n="f.hqV">Alhamrya, Muscat</span></div>
           </div>
-
           <div class="who-actions">
             <a onclick="go('about')" class="btn btn-plum" data-i18n="ed.cta">Read More <i class="fas fa-arrow-right"></i></a>
             <a onclick="go('sectors')" class="btn btn-outline" data-i18n="nav.sectors">Sectors</a>
@@ -754,7 +763,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     </div>
   </section>
 
-  <!-- PRODUCTS -->
+  <!-- PRODUCTS PREVIEW (8 products, grouped by 4 CR activities) -->
   <section class="section alt">
     <div class="section-inner">
       <div class="section-head">
@@ -762,9 +771,9 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
           <div class="label" data-i18n="sec.products.label">Featured Products</div>
           <h2 data-i18n="sec.products.title">What we <em>supply.</em></h2>
         </div>
-        <p class="desc" data-i18n="sec.products.desc">From construction materials to recycling supplies and warehouse storage — browse our core product lines.</p>
+        <p class="desc" data-i18n="sec.products.desc">Organized by our four licensed commercial activities — each product line is part of our approved CR scope.</p>
       </div>
-      <div class="home-products" id="homeProducts"></div>
+      <div class="products-grid" id="homeProducts"></div>
       <div style="text-align:center;margin-top:36px">
         <a onclick="go('products')" class="btn btn-gold" data-i18n="sec.products.cta">View All Products <i class="fas fa-arrow-right"></i></a>
       </div>
@@ -781,38 +790,10 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <p class="we-note" data-i18n="we.note">Simple, transparent, and compliant at every step — from first contact to final handover.</p>
     </div>
     <div class="we-grid">
-      <div class="we-card">
-        <div>
-          <div class="we-top"><span class="we-num">01</span><span class="we-icon"><i class="fas fa-comments"></i></span></div>
-          <h4 data-i18n="proc.1h">Enquiry</h4>
-          <p data-i18n="proc.1p">Share your requirements via phone, email, or our contact form.</p>
-        </div>
-        <div class="we-foot"><span>STEP 01</span><span>INTAKE</span></div>
-      </div>
-      <div class="we-card">
-        <div>
-          <div class="we-top"><span class="we-num">02</span><span class="we-icon"><i class="fas fa-file-signature"></i></span></div>
-          <h4 data-i18n="proc.2h">Proposal</h4>
-          <p data-i18n="proc.2p">We prepare a transparent scope, timeline, and pricing.</p>
-        </div>
-        <div class="we-foot"><span>STEP 02</span><span>SCOPING</span></div>
-      </div>
-      <div class="we-card">
-        <div>
-          <div class="we-top"><span class="we-num">03</span><span class="we-icon"><i class="fas fa-helmet-safety"></i></span></div>
-          <h4 data-i18n="proc.3h">Execution</h4>
-          <p data-i18n="proc.3p">Our team delivers — on time, on spec, and fully compliant.</p>
-        </div>
-        <div class="we-foot"><span>STEP 03</span><span>DELIVERY</span></div>
-      </div>
-      <div class="we-card">
-        <div>
-          <div class="we-top"><span class="we-num">04</span><span class="we-icon"><i class="fas fa-clipboard-check"></i></span></div>
-          <h4 data-i18n="proc.4h">Handover</h4>
-          <p data-i18n="proc.4p">Quality check, documentation, and after-service support.</p>
-        </div>
-        <div class="we-foot"><span>STEP 04</span><span>SIGN-OFF</span></div>
-      </div>
+      <div class="we-card"><div><div class="we-top"><span class="we-num">01</span><span class="we-icon"><i class="fas fa-comments"></i></span></div><h4 data-i18n="proc.1h">Enquiry</h4><p data-i18n="proc.1p">Share your requirements via phone, email, or our contact form.</p></div><div class="we-foot"><span>STEP 01</span><span>INTAKE</span></div></div>
+      <div class="we-card"><div><div class="we-top"><span class="we-num">02</span><span class="we-icon"><i class="fas fa-file-signature"></i></span></div><h4 data-i18n="proc.2h">Proposal</h4><p data-i18n="proc.2p">We prepare a transparent scope, timeline, and pricing.</p></div><div class="we-foot"><span>STEP 02</span><span>SCOPING</span></div></div>
+      <div class="we-card"><div><div class="we-top"><span class="we-num">03</span><span class="we-icon"><i class="fas fa-helmet-safety"></i></span></div><h4 data-i18n="proc.3h">Execution</h4><p data-i18n="proc.3p">Our team delivers — on time, on spec, and fully compliant.</p></div><div class="we-foot"><span>STEP 03</span><span>DELIVERY</span></div></div>
+      <div class="we-card"><div><div class="we-top"><span class="we-num">04</span><span class="we-icon"><i class="fas fa-clipboard-check"></i></span></div><h4 data-i18n="proc.4h">Handover</h4><p data-i18n="proc.4p">Quality check, documentation, and after-service support.</p></div><div class="we-foot"><span>STEP 04</span><span>SIGN-OFF</span></div></div>
     </div>
   </section>
 
@@ -842,7 +823,6 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <p data-i18n="about.p">A limited liability company headquartered in Alhamrya, Muscat — serving the Sultanate across eight licensed sectors.</p>
     </div>
   </div>
-
   <section class="section">
     <div class="section-inner">
       <div class="about-intro-grid">
@@ -851,23 +831,15 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
             <div class="label">Our Story</div>
             <h3 data-i18n="about.storyH">Who we are</h3>
           </div>
-          <p data-i18n="about.storyP1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.</p>
-          <p data-i18n="about.storyP2">Established in <strong>2025</strong> and officially registered in <strong>January 2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth. Our team is committed to supporting Oman's economic development through responsible trading and investment.</p>
+          <p data-i18n="about.storyP1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.</p>
+          <p data-i18n="about.storyP2">Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth. Our team is committed to supporting Oman's economic development through responsible trading and investment.</p>
           <p data-i18n="about.storyP3">Our name — <strong>Rukn Al-Ataa</strong> — means "pillar of giving", reflecting our commitment to delivering value to clients, partners, and the community.</p>
         </div>
-
         <div class="about-vm">
-          <div class="vm-card">
-            <h4 data-i18n="vm.visionH">Our Vision</h4>
-            <p data-i18n="vm.visionP">To be a trusted Omani partner for construction, recycling, and industrial supply — delivering quality and value across the Sultanate.</p>
-          </div>
-          <div class="vm-card">
-            <h4 data-i18n="vm.missionH">Our Mission</h4>
-            <p data-i18n="vm.missionP">To serve our clients with compliant, transparent, and reliable services — supported by a diversified portfolio and a commitment to Oman's sustainable growth.</p>
-          </div>
+          <div class="vm-card"><h4 data-i18n="vm.visionH">Our Vision</h4><p data-i18n="vm.visionP">To be a trusted Omani partner for construction, recycling, and industrial supply — delivering quality and value across the Sultanate.</p></div>
+          <div class="vm-card"><h4 data-i18n="vm.missionH">Our Mission</h4><p data-i18n="vm.missionP">To serve our clients with compliant, transparent, and reliable services — supported by a diversified portfolio and a commitment to Oman's sustainable growth.</p></div>
         </div>
       </div>
-
       <div class="about-pillars">
         <div class="pillar"><div class="p-ico"><i class="fas fa-shield-halved"></i></div><h4 data-i18n="val.1h">Quality First</h4><p data-i18n="val.1p">We deliver work and products that meet Omani standards — inspected at every step before handover.</p></div>
         <div class="pillar"><div class="p-ico"><i class="fas fa-scale-balanced"></i></div><h4 data-i18n="val.2h">Honest Pricing</h4><p data-i18n="val.2p">Transparent quotes with no hidden charges. What we agree is what you pay.</p></div>
@@ -878,7 +850,6 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       </div>
     </div>
   </section>
-
   <section class="section alt">
     <div class="section-inner">
       <div class="section-head center">
@@ -890,8 +861,8 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <div class="facts-grid" style="max-width:900px;margin:0 auto">
         <div class="fact"><div class="k" data-i18n="f.legal">Legal Form</div><div class="v" data-i18n="f.legalV">Limited Liability Company</div></div>
         <div class="fact"><div class="k" data-i18n="f.status">Status</div><div class="v" data-i18n="f.statusV2">Active</div></div>
-        <div class="fact"><div class="k" data-i18n="f.est">Established</div><div class="v">2025</div></div>
-        <div class="fact"><div class="k" data-i18n="f.reg">Registered</div><div class="v" data-i18n="f.regV">January 2026</div></div>
+        <div class="fact"><div class="k" data-i18n="f.est">Established</div><div class="v">31 / 12 / 2025</div></div>
+        <div class="fact"><div class="k" data-i18n="f.reg">Registered</div><div class="v">01 / 01 / 2026</div></div>
         <div class="fact"><div class="k" data-i18n="f.cap">Capital</div><div class="v">OMR 5,000</div></div>
         <div class="fact"><div class="k" data-i18n="f.hq">Headquarter</div><div class="v" data-i18n="f.hqV">Alhamrya, Muscat</div></div>
         <div class="fact"><div class="k" data-i18n="f.sectors">Licensed Sectors</div><div class="v">8</div></div>
@@ -911,9 +882,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     </div>
   </div>
   <section class="section">
-    <div class="section-inner">
-      <div class="sector-grid" id="sectorsPageGrid"></div>
-    </div>
+    <div class="section-inner"><div class="sector-grid" id="sectorsPageGrid"></div></div>
   </section>
   <section class="section alt">
     <div class="section-inner">
@@ -936,15 +905,39 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     <div class="page-head-inner">
       <div class="crumbs"><span data-i18n="crumb.home">Home</span> / <span data-i18n="crumb.services">Services</span></div>
       <h1 data-i18n="services.h1">What we <em>deliver.</em></h1>
-      <p data-i18n="services.p">Detailed commercial activities licensed under our CR — executed with precision and compliance.</p>
+      <p data-i18n="services.p">Detailed commercial activities licensed under our CR — plus the sector-level services we offer across our approved scope.</p>
     </div>
   </div>
+
+  <!-- CR Detailed Activities (4) -->
   <section class="section">
     <div class="section-inner">
+      <div class="section-head center">
+        <div>
+          <div class="label" data-i18n="services.actLabel">Detailed Activities</div>
+          <h2 data-i18n="services.actTitle">Four CR-licensed <em>activities.</em></h2>
+        </div>
+      </div>
       <div class="services-grid" id="servicesPageGrid"></div>
     </div>
   </section>
+
+  <!-- Sector-level services (S13, S32, S44, S70) -->
   <section class="section alt">
+    <div class="section-inner">
+      <div class="section-head center">
+        <div>
+          <div class="label" data-i18n="services.sectorLabel">Sector Services</div>
+          <h2 data-i18n="services.sectorTitle">Additional <em>sector services.</em></h2>
+        </div>
+        <p class="desc" data-i18n="services.sectorDesc">Services offered under our other licensed sectors — supporting logistics, housewares, waste collection, and vehicle repair.</p>
+      </div>
+      <div class="services-grid" id="sectorServicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section">
     <div class="section-inner">
       <div class="section-head center">
         <div>
@@ -962,18 +955,18 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   </section>
 </div>
 
-<!-- PAGE: PRODUCTS -->
+<!-- PAGE: PRODUCTS — Grouped by 4 CR Activities (8 products) -->
 <div class="page" id="page-products">
   <div class="page-head">
     <div class="page-head-inner">
       <div class="crumbs"><span data-i18n="crumb.home">Home</span> / <span data-i18n="crumb.products">Products</span></div>
       <h1 data-i18n="products.h1">Our <em>products.</em></h1>
-      <p data-i18n="products.p">Construction materials, recycling supplies, warehouse storage, housewares and more — sourced and supplied across Oman.</p>
+      <p data-i18n="products.p">Organized by our four licensed commercial activities — each product line falls within our approved CR scope.</p>
     </div>
   </div>
   <section class="section">
     <div class="section-inner">
-      <div class="products-grid" id="productsPageGrid"></div>
+      <div class="prod-groups" id="productsPageGrid"></div>
     </div>
   </section>
   <section class="section alt">
@@ -1001,9 +994,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     </div>
   </div>
   <section class="section dark">
-    <div class="section-inner">
-      <div class="import-grid" id="importPageGrid"></div>
-    </div>
+    <div class="section-inner"><div class="import-grid" id="importPageGrid"></div></div>
   </section>
   <section class="section">
     <div class="section-inner">
@@ -1060,26 +1051,11 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     <div class="section-inner">
       <div class="contact-grid">
         <div class="contact-info">
-          <div class="ci-item">
-            <div class="ic"><i class="fas fa-map-marker-alt"></i></div>
-            <div><div class="k" data-i18n="con.address">Address</div><div class="v" data-i18n="con.addressV">Alhamrya, Muscat, Muscat Governorate, Sultanate of Oman<br>P.O. Box 211, Postal Code 211</div></div>
-          </div>
-          <div class="ci-item">
-            <div class="ic"><i class="fas fa-phone"></i></div>
-            <div><div class="k" data-i18n="con.phone">Phone</div><div class="v"><a href="tel:+96893941999">+968 9394 1999</a></div></div>
-          </div>
-          <div class="ci-item">
-            <div class="ic"><i class="fas fa-envelope"></i></div>
-            <div><div class="k" data-i18n="con.email">Email</div><div class="v"><a href="mailto:allbbaaamahmd@gmail.com">allbbaaamahmd@gmail.com</a></div></div>
-          </div>
-          <div class="ci-item">
-            <div class="ic"><i class="fas fa-clock"></i></div>
-            <div><div class="k" data-i18n="con.hours">Working Hours</div><div class="v" data-i18n="con.hoursV">Sunday – Thursday · 8:00 AM – 5:00 PM</div></div>
-          </div>
-          <div class="ci-item">
-            <div class="ic"><i class="fas fa-file-contract"></i></div>
-            <div><div class="k" data-i18n="con.cr">Commercial Registration</div><div class="v" data-i18n="con.crV">Active · Licensed · Valid to 31/12/2030</div></div>
-          </div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="k" data-i18n="con.address">Address</div><div class="v" data-i18n="con.addressV">Alhamrya, Muscat, Muscat Governorate, Sultanate of Oman<br>P.O. Box 211, Postal Code 211</div></div></div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-phone"></i></div><div><div class="k" data-i18n="con.phone">Phone</div><div class="v"><a href="tel:+96893941999">+968 9394 1999</a></div></div></div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-envelope"></i></div><div><div class="k" data-i18n="con.email">Email</div><div class="v"><a href="mailto:allbbaaamahmd@gmail.com">allbbaaamahmd@gmail.com</a></div></div></div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-file-contract"></i></div><div><div class="k" data-i18n="con.cr">Commercial Registration</div><div class="v" data-i18n="con.crV">CR No. 1638131 · Active · Valid to 31/12/2030</div></div></div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-certificate"></i></div><div><div class="k" data-i18n="con.legal">Legal Form</div><div class="v" data-i18n="con.legalV">Limited Liability Company</div></div></div>
         </div>
         <div class="contact-panel">
           <h3 data-i18n="form.h">Send a message</h3>
@@ -1119,11 +1095,11 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
             <div class="bs" data-i18n="brand.bs">Trading &amp; Investment Co. LLC</div>
           </div>
         </div>
-        <p class="foot-about" data-i18n="foot.about">Building, recycling, and trading excellence from the heart of Muscat, Oman. Licensed across eight sectors.</p>
+        <p class="foot-about" data-i18n="foot.about">Building, recycling, and trading excellence from the heart of Muscat, Oman. Licensed across eight sectors under CR 1638131.</p>
       </div>
       <div class="foot-col"><h4 data-i18n="foot.company">Company</h4><a onclick="go('about')" data-i18n="nav.about">About Us</a><a onclick="go('gallery')" data-i18n="nav.gallery">Gallery</a><a onclick="go('contact')" data-i18n="nav.contact">Contact</a></div>
       <div class="foot-col"><h4 data-i18n="foot.services">Services</h4><a onclick="go('sectors')" data-i18n="nav.sectors">Sectors</a><a onclick="go('services')" data-i18n="nav.services">Core Services</a><a onclick="go('products')" data-i18n="nav.products">Products</a><a onclick="go('import')" data-i18n="nav.import">Import</a></div>
-      <div class="foot-col"><h4 data-i18n="foot.legal">Legal</h4><p data-i18n="foot.status">Status: Active</p><p data-i18n="foot.loc">Muscat, Oman</p><p data-i18n="foot.cap">Capital: OMR 5,000</p><p data-i18n="foot.sectors">8 Licensed Sectors</p></div>
+      <div class="foot-col"><h4 data-i18n="foot.legal">Legal</h4><p data-i18n="foot.cr">CR No. 1638131</p><p data-i18n="foot.status">Status: Active</p><p data-i18n="foot.loc">Muscat, Oman</p><p data-i18n="foot.cap">Capital: OMR 5,000</p><p data-i18n="foot.sectors">8 Licensed Sectors</p></div>
     </div>
     <div class="foot-bottom">
       <span data-i18n="foot.copy">© 2026 Rukn Al-Ataa Trading &amp; Investment Co. LLC. All rights reserved.</span>
@@ -1140,36 +1116,35 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 
 <script>
 /* ============================================================
-   TRANSLATIONS (same as before)
+   TRANSLATIONS
    ============================================================ */
 const I18N = {
   en: {
-    'top.cr':'Active Company · Oman','top.loc':'Alhamrya · Muscat · Sultanate of Oman',
+    'top.cr':'CR No. 1638131 · Active','top.loc':'Alhamrya · Muscat · Sultanate of Oman',
     'brand.bn':'RUKN <em>AL-ATAA</em>','brand.bs':'Trading &amp; Investment Co. LLC',
     'nav.home':'Home','nav.about':'About','nav.sectors':'Sectors','nav.services':'Services',
     'nav.products':'Products','nav.import':'Import','nav.gallery':'Gallery','nav.contact':'Contact','nav.cta':'Get in Touch',
     'cine.top':'The Art of Construction','cine.top2':'Worldwide Supply Available',
-    'cine.kicker':'Premium Building & Trade',
-    'cine.title':'BORN TO <span class="accent">BUILD.</span>',
+    'cine.kicker':'Premium Building & Trade','cine.title':'BORN TO <span class="accent">BUILD.</span>',
     'hero.ar':'شركة ركن العطاء للتجارة والاستثمار ش م م',
     'hero.p':'A limited liability company headquartered in <strong>Alhamrya, Muscat</strong> — delivering <strong>construction, building materials, recycling, logistics</strong> and industrial services across the Sultanate of Oman.',
     'hero.cta1':'View Products <i class="fas fa-arrow-right"></i>','hero.cta2':'Contact Us',
-    'hero.t1':'<b>Limited Liability</b>','hero.t2':'<b>Active</b> · Licensed','hero.t3':'<b>Muscat</b>, Oman','hero.t4':'Capital <b>OMR 5,000</b>',
+    'hero.t1':'CR <b>1638131</b>','hero.t2':'<b>Active</b> · Valid to 2030','hero.t3':'<b>Muscat</b>, Oman','hero.t4':'Capital <b>OMR 5,000</b>',
     'scroll':'Scroll',
     'ed.badge':'Established in Muscat','ed.label':'WHO WE ARE','ed.title':'Built in Oman. <em>Trusted across sectors.</em>',
-    'ed.p1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.',
-    'ed.p2':'Established in <strong>2025</strong> and officially registered in <strong>January 2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth.',
+    'ed.p1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.',
+    'ed.p2':'Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth.',
     'ed.cta':'Read More <i class="fas fa-arrow-right"></i>',
     'we.note':'Simple, transparent, and compliant at every step — from first contact to final handover.',
-    'f.legal':'Legal Form','f.legalV':'Limited Liability Company','f.status':'Status','f.statusV':'Active · Licensed','f.statusV2':'Active',
-    'f.cap':'Capital','f.est':'Established','f.reg':'Registered','f.regV':'January 2026','f.hq':'Headquarter','f.hqV':'Alhamrya, Muscat',
+    'f.legal':'Legal Form','f.legalV':'Limited Liability Company','f.status':'Status','f.statusV':'Active · Valid to 2030','f.statusV2':'Active',
+    'f.cap':'Capital','f.est':'Established','f.reg':'Registered','f.hq':'Headquarter','f.hqV':'Alhamrya, Muscat',
     'f.sectors':'Licensed Sectors','f.foreign':'Foreign Investment','f.foreignV':'No (0%)',
     'stat.1':'Licensed Sectors','stat.2':'Detailed Activities','stat.3':'Import Categories','stat.4':'CR Valid Until',
     'sec.sectors.label':'Our Licensed Sectors','sec.sectors.title':'Eight sectors.<br><em>One trusted partner.</em>',
     'sec.sectors.desc':'Approved under our commercial registration, our diversified portfolio spans construction, trade, recycling, logistics and industrial services.',
     'sec.sectors.cta':'View All Sectors <i class="fas fa-arrow-right"></i>',
     'sec.products.label':'Featured Products','sec.products.title':'What we <em>supply.</em>',
-    'sec.products.desc':'From construction materials to recycling supplies and warehouse storage — browse our core product lines.',
+    'sec.products.desc':'Organized by our four licensed commercial activities — each product line is part of our approved CR scope.',
     'sec.products.cta':'View All Products <i class="fas fa-arrow-right"></i>',
     'sec.process.label':'HOW WE WORK','sec.process.title':'From enquiry to <em>delivery.</em>',
     'proc.1h':'Enquiry','proc.1p':'Share your requirements via phone, email, or our contact form.',
@@ -1182,8 +1157,8 @@ const I18N = {
     'about.h1':'Built in Oman. <em>Trusted across sectors.</em>',
     'about.p':'A limited liability company headquartered in Alhamrya, Muscat — serving the Sultanate across eight licensed sectors.',
     'about.storyH':'Who we are',
-    'about.storyP1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.',
-    'about.storyP2':'Established in <strong>2025</strong> and officially registered in <strong>January 2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth. Our team is committed to supporting Oman\'s economic development through responsible trading and investment.',
+    'about.storyP1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.',
+    'about.storyP2':'Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth. Our team is committed to supporting Oman\'s economic development through responsible trading and investment.',
     'about.storyP3':'Our name — <strong>Rukn Al-Ataa</strong> — means "pillar of giving", reflecting our commitment to delivering value to clients, partners, and the community.',
     'vm.visionH':'Our Vision','vm.visionP':'To be a trusted Omani partner for construction, recycling, and industrial supply — delivering quality and value across the Sultanate.',
     'vm.missionH':'Our Mission','vm.missionP':'To serve our clients with compliant, transparent, and reliable services — supported by a diversified portfolio and a commitment to Oman\'s sustainable growth.',
@@ -1196,8 +1171,11 @@ const I18N = {
     'val.4h':'On-Time Delivery','val.4p':'We respect deadlines and keep you informed at every stage of the project.',
     'sectors.h1':'Eight licensed <em>sectors.</em>','sectors.p':'Approved under our commercial registration — a diversified portfolio serving Oman\'s economy.',
     'sectors.ctaH':'Need a sector-specific <em>quote?</em>','sectors.ctaP':'Tell us which sector you\'re interested in and we\'ll send a tailored proposal.','sectors.ctaB':'Contact Us <i class="fas fa-arrow-right"></i>',
-    'services.h1':'What we <em>deliver.</em>','services.p':'Detailed commercial activities licensed under our CR — executed with precision and compliance.',
-    'products.h1':'Our <em>products.</em>','products.p':'Construction materials, recycling supplies, warehouse storage, housewares and more — sourced and supplied across Oman.',
+    'services.h1':'What we <em>deliver.</em>','services.p':'Detailed commercial activities licensed under our CR — plus the sector-level services we offer across our approved scope.',
+    'services.actLabel':'Detailed Activities','services.actTitle':'Four CR-licensed <em>activities.</em>',
+    'services.sectorLabel':'Sector Services','services.sectorTitle':'Additional <em>sector services.</em>',
+    'services.sectorDesc':'Services offered under our other licensed sectors — supporting logistics, housewares, waste collection, and vehicle repair.',
+    'products.h1':'Our <em>products.</em>','products.p':'Organized by our four licensed commercial activities — each product line falls within our approved CR scope.',
     'products.ctaH':'Looking for a specific <em>product?</em>','products.ctaP':'Send us your requirement and we\'ll source it for you — with transparent pricing and reliable delivery.','products.ctaB':'Request a Quote <i class="fas fa-arrow-right"></i>',
     'import.h1':'Authorized <em>imports.</em>','import.p':'Products approved for import under our commercial registration, supporting Oman\'s circular economy.',
     'import.procLabel':'Import Process','import.procTitle':'How we <em>import.</em>',
@@ -1209,20 +1187,20 @@ const I18N = {
     'gal.all':'All','gal.construction':'Construction','gal.materials':'Materials','gal.recycling':'Recycling','gal.logistics':'Logistics','gal.housewares':'Housewares',
     'contact.h1':'We\'d be glad to <em>hear from you.</em>','contact.p':'Reach out for quotes, partnerships, or general enquiries.',
     'con.address':'Address','con.addressV':'Alhamrya, Muscat, Muscat Governorate, Sultanate of Oman<br>P.O. Box 211, Postal Code 211',
-    'con.phone':'Phone','con.email':'Email','con.hours':'Working Hours','con.hoursV':'Sunday – Thursday · 8:00 AM – 5:00 PM',
-    'con.cr':'Commercial Registration','con.crV':'Active · Licensed · Valid to 31/12/2030',
+    'con.phone':'Phone','con.email':'Email','con.cr':'Commercial Registration','con.crV':'CR No. 1638131 · Active · Valid to 31/12/2030',
+    'con.legal':'Legal Form','con.legalV':'Limited Liability Company',
     'form.h':'Send a message','form.sub':'We usually respond within one business day',
     'form.name':'Full Name','form.namePh':'Your name','form.email':'Email','form.emailPh':'you@company.com',
     'form.subject':'Subject','form.s1':'General Enquiry','form.s2':'Construction & Contracting','form.s3':'Building Materials',
     'form.s4':'Recycling & Waste','form.s5':'Logistics & Warehousing','form.s6':'Import / Export','form.s7':'Partnership',
     'form.msg':'Message','form.msgPh':'Tell us about your requirement...','form.send':'Send Message',
-    'foot.about':'Building, recycling, and trading excellence from the heart of Muscat, Oman. Licensed across eight sectors.',
+    'foot.about':'Building, recycling, and trading excellence from the heart of Muscat, Oman. Licensed across eight sectors under CR 1638131.',
     'foot.company':'Company','foot.services':'Services','foot.legal':'Legal',
-    'foot.status':'Status: Active','foot.loc':'Muscat, Oman','foot.cap':'Capital: OMR 5,000','foot.sectors':'8 Licensed Sectors',
+    'foot.cr':'CR No. 1638131','foot.status':'Status: Active','foot.loc':'Muscat, Oman','foot.cap':'Capital: OMR 5,000','foot.sectors':'8 Licensed Sectors',
     'foot.copy':'© 2026 Rukn Al-Ataa Trading &amp; Investment Co. LLC. All rights reserved.'
   },
   ar: {
-    'top.cr':'شركة نشطة · عُمان','top.loc':'الحمرية · مسقط · سلطنة عمان',
+    'top.cr':'س.ت ١٦٣٨١٣١ · نشط','top.loc':'الحمرية · مسقط · سلطنة عمان',
     'brand.bn':'ركن <em>العطاء</em>','brand.bs':'للتجارة والاستثمار ش.م.م',
     'nav.home':'الرئيسية','nav.about':'من نحن','nav.sectors':'القطاعات','nav.services':'الخدمات',
     'nav.products':'المنتجات','nav.import':'الاستيراد','nav.gallery':'معرض الصور','nav.contact':'اتصل بنا','nav.cta':'تواصل معنا',
@@ -1231,22 +1209,22 @@ const I18N = {
     'hero.ar':'شركة ركن العطاء للتجارة والاستثمار ش م م',
     'hero.p':'شركة ذات مسؤولية محدودة يقع مقرها في <strong>الحمرية، مسقط</strong> — نقدم <strong>البناء، مواد البناء، إعادة التدوير، الخدمات اللوجستية</strong> والخدمات الصناعية في جميع أنحاء سلطنة عمان.',
     'hero.cta1':'عرض المنتجات <i class="fas fa-arrow-left"></i>','hero.cta2':'اتصل بنا',
-    'hero.t1':'<b>مسؤولية محدودة</b>','hero.t2':'<b>نشط</b> · مرخص','hero.t3':'<b>مسقط</b>، عمان','hero.t4':'رأس المال <b>٥٬٠٠٠ ر.ع</b>',
+    'hero.t1':'س.ت <b>١٦٣٨١٣١</b>','hero.t2':'<b>نشط</b> · صالح حتى ٢٠٣٠','hero.t3':'<b>مسقط</b>، عمان','hero.t4':'رأس المال <b>٥٬٠٠٠ ر.ع</b>',
     'scroll':'مرر للأسفل',
     'ed.badge':'تأسست في مسقط','ed.label':'من نحن','ed.title':'بُنيت في عُمان. <em>موثوقة في كل القطاعات.</em>',
-    'ed.p1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة.',
-    'ed.p2':'تأسست في <strong>٢٠٢٥</strong> وسُجلت رسمياً في <strong>يناير ٢٠٢٦</strong>، ونحن نبني على أساس الجودة والموثوقية والنمو المستدام.',
+    'ed.p1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان تحت السجل التجاري ١٦٣٨١٣١. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة.',
+    'ed.p2':'تأسست في <strong>٣١/١٢/٢٠٢٥</strong> وسُجلت رسمياً في <strong>٠١/٠١/٢٠٢٦</strong>، ونحن نبني على أساس الجودة والموثوقية والنمو المستدام.',
     'ed.cta':'اقرأ المزيد <i class="fas fa-arrow-left"></i>',
     'we.note':'بسيط وشفاف وملتزم في كل خطوة — من أول تواصل حتى التسليم النهائي.',
-    'f.legal':'الشكل القانوني','f.legalV':'شركة ذات مسؤولية محدودة','f.status':'الحالة','f.statusV':'نشط · مرخص','f.statusV2':'نشط',
-    'f.cap':'رأس المال','f.est':'تاريخ التأسيس','f.reg':'تاريخ التسجيل','f.regV':'يناير ٢٠٢٦','f.hq':'المقر الرئيسي','f.hqV':'الحمرية، مسقط',
+    'f.legal':'الشكل القانوني','f.legalV':'شركة ذات مسؤولية محدودة','f.status':'الحالة','f.statusV':'نشط · صالح حتى ٢٠٣٠','f.statusV2':'نشط',
+    'f.cap':'رأس المال','f.est':'تاريخ التأسيس','f.reg':'تاريخ التسجيل','f.hq':'المقر الرئيسي','f.hqV':'الحمرية، مسقط',
     'f.sectors':'القطاعات المرخصة','f.foreign':'الاستثمار الأجنبي','f.foreignV':'لا (٠٪)',
     'stat.1':'قطاعات مرخصة','stat.2':'أنشطة مفصلة','stat.3':'فئات الاستيراد','stat.4':'السجل صالح حتى',
     'sec.sectors.label':'قطاعاتنا المرخصة','sec.sectors.title':'ثمانية قطاعات.<br><em>شريك واحد موثوق.</em>',
     'sec.sectors.desc':'معتمدة بموجب سجلنا التجاري، محفظتنا المتنوعة تشمل البناء والتجارة وإعادة التدوير والخدمات اللوجستية والصناعية.',
     'sec.sectors.cta':'عرض جميع القطاعات <i class="fas fa-arrow-left"></i>',
     'sec.products.label':'منتجات مميزة','sec.products.title':'ما <em>نورده.</em>',
-    'sec.products.desc':'من مواد البناء إلى مستلزمات إعادة التدوير والتخزين — تصفح خطوط منتجاتنا الأساسية.',
+    'sec.products.desc':'منظمة حسب أنشطتنا التجارية المرخصة الأربعة — كل خط منتجات يقع ضمن نطاق السجل التجاري المعتمد.',
     'sec.products.cta':'عرض جميع المنتجات <i class="fas fa-arrow-left"></i>',
     'sec.process.label':'كيف نعمل','sec.process.title':'من الاستفسار إلى <em>التسليم.</em>',
     'proc.1h':'الاستفسار','proc.1p':'شاركنا متطلباتك عبر الهاتف أو البريد أو نموذج التواصل.',
@@ -1259,8 +1237,8 @@ const I18N = {
     'about.h1':'بُنيت في عُمان. <em>موثوقة في كل القطاعات.</em>',
     'about.p':'شركة ذات مسؤولية محدودة يقع مقرها في الحمرية، مسقط — تخدم السلطنة عبر ثمانية قطاعات مرخصة.',
     'about.storyH':'من نحن',
-    'about.storyP1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة — تجمع بين البناء وتجارة مواد البناء وإعادة التدوير وإدارة النفايات والخدمات اللوجستية وخدمات المركبات.',
-    'about.storyP2':'تأسست في <strong>٢٠٢٥</strong> وسُجلت رسمياً في <strong>يناير ٢٠٢٦</strong>، ونحن نبني على أساس الجودة والموثوقية والنمو المستدام. فريقنا ملتزم بدعم التنمية الاقتصادية في عُمان من خلال التجارة والاستثمار المسؤول.',
+    'about.storyP1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان تحت السجل التجاري ١٦٣٨١٣١. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة — تجمع بين البناء وتجارة مواد البناء وإعادة التدوير وإدارة النفايات والخدمات اللوجستية وخدمات المركبات.',
+    'about.storyP2':'تأسست في <strong>٣١/١٢/٢٠٢٥</strong> وسُجلت رسمياً في <strong>٠١/٠١/٢٠٢٦</strong>، ونحن نبني على أساس الجودة والموثوقية والنمو المستدام. فريقنا ملتزم بدعم التنمية الاقتصادية في عُمان من خلال التجارة والاستثمار المسؤول.',
     'about.storyP3':'اسمنا — <strong>ركن العطاء</strong> — يعني "ركيزة العطاء"، مما يعكس التزامنا بتقديم القيمة للعملاء والشركاء والمجتمع.',
     'vm.visionH':'رؤيتنا','vm.visionP':'أن نكون شريكاً عُمانياً موثوقاً للبناء وإعادة التدوير والتوريد الصناعي — بتقديم الجودة والقيمة في جميع أنحاء السلطنة.',
     'vm.missionH':'رسالتنا','vm.missionP':'خدمة عملائنا بخدمات ملتزمة وشفافة وموثوقة — مدعومة بمحفظة متنوعة والتزامنا بالنمو المستدام في عُمان.',
@@ -1273,8 +1251,11 @@ const I18N = {
     'val.4h':'التسليم في الوقت المحدد','val.4p':'نحترم المواعيد النهائية ونبقيك على اطلاع في كل مرحلة من المشروع.',
     'sectors.h1':'ثمانية قطاعات <em>مرخصة.</em>','sectors.p':'معتمدة بموجب سجلنا التجاري — محفظة متنوعة تخدم اقتصاد عُمان.',
     'sectors.ctaH':'تحتاج عرض سعر <em>لقطاع محدد؟</em>','sectors.ctaP':'أخبرنا بالقطاع الذي يهمك وسنرسل لك عرضاً مخصصاً.','sectors.ctaB':'اتصل بنا <i class="fas fa-arrow-left"></i>',
-    'services.h1':'ما <em>نقدمه.</em>','services.p':'الأنشطة التجارية المفصلة المرخصة بموجب سجلنا التجاري — تُنفذ بدقة وامتثال.',
-    'products.h1':'<em>منتجاتنا.</em>','products.p':'مواد البناء، مستلزمات إعادة التدوير، التخزين، الأدوات المنزلية والمزيد — تُورد في جميع أنحاء عُمان.',
+    'services.h1':'ما <em>نقدمه.</em>','services.p':'الأنشطة التجارية المفصلة المرخصة بموجب سجلنا التجاري — بالإضافة إلى خدمات القطاعات التي نقدمها ضمن نطاقنا المعتمد.',
+    'services.actLabel':'الأنشطة المفصلة','services.actTitle':'أربعة أنشطة <em>مرخصة.</em>',
+    'services.sectorLabel':'خدمات القطاعات','services.sectorTitle':'خدمات <em>قطاعية إضافية.</em>',
+    'services.sectorDesc':'خدمات نقدمها تحت قطاعاتنا المرخصة الأخرى — دعم الخدمات اللوجستية، الأدوات المنزلية، جمع النفايات، وإصلاح المركبات.',
+    'products.h1':'<em>منتجاتنا.</em>','products.p':'منظمة حسب أنشطتنا التجارية المرخصة الأربعة — كل خط منتجات يقع ضمن نطاق السجل التجاري المعتمد.',
     'products.ctaH':'تبحث عن <em>منتج محدد؟</em>','products.ctaP':'أرسل لنا متطلباتك وسنوفره لك — بتسعير شفاف وتسليم موثوق.','products.ctaB':'اطلب عرض سعر <i class="fas fa-arrow-left"></i>',
     'import.h1':'<em>واردات معتمدة.</em>','import.p':'منتجات مصرح باستيرادها بموجب سجلنا التجاري، لدعم الاقتصاد الدائري في عُمان.',
     'import.procLabel':'عملية الاستيراد','import.procTitle':'كيف <em>نستورد.</em>',
@@ -1286,22 +1267,22 @@ const I18N = {
     'gal.all':'الكل','gal.construction':'البناء','gal.materials':'المواد','gal.recycling':'إعادة التدوير','gal.logistics':'الخدمات اللوجستية','gal.housewares':'الأدوات المنزلية',
     'contact.h1':'يسعدنا <em>أن نسمع منك.</em>','contact.p':'تواصل معنا للحصول على عروض الأسعار أو الشراكات أو الاستفسارات العامة.',
     'con.address':'العنوان','con.addressV':'الحمرية، مسقط، محافظة مسقط، سلطنة عمان<br>ص.ب ٢١١، الرمز البريدي ٢١١',
-    'con.phone':'الهاتف','con.email':'البريد الإلكتروني','con.hours':'ساعات العمل','con.hoursV':'الأحد – الخميس · ٨:٠٠ ص – ٥:٠٠ م',
-    'con.cr':'السجل التجاري','con.crV':'نشط · مرخص · صالح حتى ٣١/١٢/٢٠٣٠',
+    'con.phone':'الهاتف','con.email':'البريد الإلكتروني','con.cr':'السجل التجاري','con.crV':'س.ت ١٦٣٨١٣١ · نشط · صالح حتى ٣١/١٢/٢٠٣٠',
+    'con.legal':'الشكل القانوني','con.legalV':'شركة ذات مسؤولية محدودة',
     'form.h':'أرسل رسالة','form.sub':'نرد عادةً خلال يوم عمل واحد',
     'form.name':'الاسم الكامل','form.namePh':'اسمك','form.email':'البريد الإلكتروني','form.emailPh':'you@company.com',
     'form.subject':'الموضوع','form.s1':'استفسار عام','form.s2':'البناء والمقاولات','form.s3':'مواد البناء',
     'form.s4':'إعادة التدوير والنفايات','form.s5':'الخدمات اللوجستية والتخزين','form.s6':'الاستيراد / التصدير','form.s7':'شراكة',
     'form.msg':'الرسالة','form.msgPh':'أخبرنا عن متطلباتك...','form.send':'إرسال الرسالة',
-    'foot.about':'التميز في البناء وإعادة التدوير والتجارة من قلب مسقط، عُمان. مرخصون في ثمانية قطاعات.',
+    'foot.about':'التميز في البناء وإعادة التدوير والتجارة من قلب مسقط، عُمان. مرخصون في ثمانية قطاعات بموجب س.ت ١٦٣٨١٣١.',
     'foot.company':'الشركة','foot.services':'الخدمات','foot.legal':'قانوني',
-    'foot.status':'الحالة: نشط','foot.loc':'مسقط، عمان','foot.cap':'رأس المال: ٥٬٠٠٠ ر.ع','foot.sectors':'٨ قطاعات مرخصة',
+    'foot.cr':'س.ت ١٦٣٨١٣١','foot.status':'الحالة: نشط','foot.loc':'مسقط، عمان','foot.cap':'رأس المال: ٥٬٠٠٠ ر.ع','foot.sectors':'٨ قطاعات مرخصة',
     'foot.copy':'© ٢٠٢٦ شركة ركن العطاء للتجارة والاستثمار ش.م.م. جميع الحقوق محفوظة.'
   }
 };
 
 /* ============================================================
-   DATA — LOCAL IMAGES IN images/ FOLDER
+   DATA — CR-compliant, grouped by activity codes
    ============================================================ */
 const sectors = [
   {ic:'fa-truck-fast',   code:'S13', img:'images/S13.png',
@@ -1330,6 +1311,7 @@ const sectors = [
     ar:{t:'ورش إصلاح المركبات', d:'صيانة وإصلاح المركبات.'}}
 ];
 
+/* 4 CR-detailed activities */
 const services = [
   {n:'01', code:'410001',
     en:{t:'Building Construction', d:'General construction of residential and non-residential buildings, executed to Omani standards with quality and safety at the core.'},
@@ -1345,46 +1327,79 @@ const services = [
     ar:{t:'المخازن التجارية العامة', d:'مخازن تجارية عامة ومرافق تخزين ذاتي آمنة وسهلة الوصول للأفراد والشركات.'}}
 ];
 
-const products = [
-  {code:'410001', img:'images/P1.png',
-    en:{tag:'Construction', t:'Residential Building Contracting', d:'Full general contracting for residential buildings — from foundation to handover.'},
-    ar:{tag:'البناء', t:'مقاولات المباني السكنية', d:'مقاولات عامة كاملة للمباني السكنية — من الأساس حتى التسليم.'}},
-  {code:'410001', img:'images/P2.png',
-    en:{tag:'Construction', t:'Non-Residential Construction', d:'Commercial and industrial building construction with compliant project management.'},
-    ar:{tag:'البناء', t:'إنشاءات غير سكنية', d:'إنشاءات تجارية وصناعية مع إدارة مشاريع متوافقة.'}},
-  {code:'466906', img:'images/P3.png',
-    en:{tag:'Recycling', t:'Metal Scrap — Wholesale', d:'Wholesale supply of ferrous and non-ferrous metal scrap for recycling.'},
-    ar:{tag:'إعادة التدوير', t:'خردة المعادن — بالجملة', d:'توريد بالجملة لخردة المعادن الحديدية وغير الحديدية لإعادة التدوير.'}},
-  {code:'466906', img:'images/P4.png',
-    en:{tag:'Recycling', t:'Non-Metal Scrap', d:'Plastic, paper and other non-metal recyclable materials in bulk.'},
-    ar:{tag:'إعادة التدوير', t:'خردة غير معدنية', d:'بلاستيك وورق ومواد أخرى قابلة لإعادة التدوير بالجملة.'}},
-  {code:'475208', img:'images/P5.png',
-    en:{tag:'Materials', t:'Iron Scrap — Retail', d:'Retail supply of iron scrap from specialized stores for small and medium projects.'},
-    ar:{tag:'المواد', t:'الحديد الخردة — تجزئة', d:'بيع بالتجزئة للحديد الخردة من المتاجر المتخصصة للمشاريع الصغيرة والمتوسطة.'}},
-  {code:'475208', img:'images/P6.png',
-    en:{tag:'Materials', t:'Building Materials Scrap', d:'Reclaimed and scrap building materials — graded and ready for reuse.'},
-    ar:{tag:'المواد', t:'سكراب مواد البناء', d:'مواد بناء مستصلحة وسكراب — مصنفة وجاهزة لإعادة الاستخدام.'}},
-  {code:'681004', img:'images/P7.png',
-    en:{tag:'Storage', t:'Self-Storage Units', d:'Secure, accessible self-storage for personal and business use.'},
-    ar:{tag:'التخزين', t:'وحدات التخزين الذاتي', d:'تخزين ذاتي آمن وسهل الوصول للاستخدام الشخصي والتجاري.'}},
-  {code:'681004', img:'images/P8.png',
-    en:{tag:'Storage', t:'Public Commercial Warehouses', d:'Large-scale commercial warehousing with flexible terms.'},
-    ar:{tag:'التخزين', t:'المخازن التجارية العامة', d:'مستودعات تجارية واسعة النطاق بشروط مرنة.'}},
-  {code:'S32', img:'images/P9.png',
-    en:{tag:'Housewares', t:'Household Goods', d:'Everyday housewares and home essentials for retail and wholesale.'},
-    ar:{tag:'الأدوات المنزلية', t:'الأدوات المنزلية', d:'أدوات منزلية يومية ومستلزمات للبيع بالتجزئة والجملة.'}},
-  {code:'S13', img:'images/P10.png',
-    en:{tag:'Logistics', t:'Logistics & Freight', d:'Transport, freight and supply-chain support across Oman.'},
-    ar:{tag:'الخدمات اللوجستية', t:'الخدمات اللوجستية والشحن', d:'دعم النقل والشحن وسلسلة التوريد في جميع أنحاء عُمان.'}},
-  {code:'S70', img:'images/S70.png',
-    en:{tag:'Vehicles', t:'Vehicle Repair Services', d:'Workshop maintenance and repair for cars and commercial vehicles.'},
-    ar:{tag:'المركبات', t:'خدمات إصلاح المركبات', d:'صيانة وإصلاح السيارات والمركبات التجارية في الورش.'}},
-  {code:'S44', img:'images/P12.png',
-    en:{tag:'Waste', t:'Waste Collection', d:'Scheduled collection of commercial and industrial waste.'},
-    ar:{tag:'النفايات', t:'جمع النفايات', d:'جمع مجدول للنفايات التجارية والصناعية.'}}
+/* Sector-level services (moved from Products) */
+const sectorServices = [
+  {n:'05', code:'S32',
+    en:{t:'Household Goods', d:'Everyday housewares and home essentials for retail and wholesale — supplied under our Housewares Trade sector.'},
+    ar:{t:'الأدوات المنزلية', d:'أدوات منزلية يومية ومستلزمات للبيع بالتجزئة والجملة — ضمن قطاع تجارة الأدوات المنزلية.'}},
+  {n:'06', code:'S13',
+    en:{t:'Logistics & Freight', d:'Transport, freight and supply-chain support across Oman — under our Logistics Services sector.'},
+    ar:{t:'الخدمات اللوجستية والشحن', d:'دعم النقل والشحن وسلسلة التوريد في جميع أنحاء عُمان — ضمن قطاع الخدمات اللوجستية.'}},
+  {n:'07', code:'S70',
+    en:{t:'Vehicle Repair Services', d:'Workshop maintenance and repair for cars and commercial vehicles — under our Vehicle Repair Workshops sector.'},
+    ar:{t:'خدمات إصلاح المركبات', d:'صيانة وإصلاح السيارات والمركبات التجارية في الورش — ضمن قطاع ورش إصلاح المركبات.'}},
+  {n:'08', code:'S44',
+    en:{t:'Waste Collection', d:'Scheduled collection of commercial and industrial waste — under our Waste Collection & Treatment sector.'},
+    ar:{t:'جمع النفايات', d:'جمع مجدول للنفايات التجارية والصناعية — ضمن قطاع جمع ومعالجة النفايات.'}}
 ];
 
-/* Import images — handles 20060PNG.PNG and 20206.PNG.PNG (note uppercase). Adjust if renamed. */
+/* 8 Products — grouped into 4 CR activities */
+const productGroups = [
+  {
+    code:'410001',
+    en:{title:'Building Construction', sub:'Construction of buildings (general constructions of residential and non-residential buildings)'},
+    ar:{title:'مقاولات البناء والتشييد', sub:'إنشاءات عامة للمباني السكنية وغير السكنية'},
+    items:[
+      {code:'410001', img:'images/P1.png',
+        en:{tag:'Construction', t:'Residential Building Contracting', d:'Full general contracting for residential buildings — from foundation to handover.'},
+        ar:{tag:'البناء', t:'مقاولات المباني السكنية', d:'مقاولات عامة كاملة للمباني السكنية — من الأساس حتى التسليم.'}},
+      {code:'410001', img:'images/P2.png',
+        en:{tag:'Construction', t:'Non-Residential Construction', d:'Commercial and industrial building construction with compliant project management.'},
+        ar:{tag:'البناء', t:'إنشاءات غير سكنية', d:'إنشاءات تجارية وصناعية مع إدارة مشاريع متوافقة.'}}
+    ]
+  },
+  {
+    code:'466906',
+    en:{title:'Wholesale of Metal & Non-Metal Scrap', sub:'Wholesale of metal and non-metal waste and scrap and materials for recycling'},
+    ar:{title:'البيع بالجملة للنفايات والخردة', sub:'البيع بالجملة للنفايات والخردة والمواد الخاصة بإعادة التدوير'},
+    items:[
+      {code:'466906', img:'images/P3.png',
+        en:{tag:'Recycling', t:'Metal Scrap — Wholesale', d:'Wholesale supply of ferrous and non-ferrous metal scrap for recycling.'},
+        ar:{tag:'إعادة التدوير', t:'خردة المعادن — بالجملة', d:'توريد بالجملة لخردة المعادن الحديدية وغير الحديدية لإعادة التدوير.'}},
+      {code:'466906', img:'images/P4.png',
+        en:{tag:'Recycling', t:'Non-Metal Scrap', d:'Plastic, paper and other non-metal recyclable materials in bulk.'},
+        ar:{tag:'إعادة التدوير', t:'خردة غير معدنية', d:'بلاستيك وورق ومواد أخرى قابلة لإعادة التدوير بالجملة.'}}
+    ]
+  },
+  {
+    code:'475208',
+    en:{title:'Construction Materials Retail', sub:'Retail sale in specialized stores of construction materials scrap (including iron scrap)'},
+    ar:{title:'البيع بالتجزئة لسكراب مواد البناء', sub:'البيع بالتجزئة في المتاجر المتخصصة لسكراب مواد البناء (يشمل الحديد الخردة)'},
+    items:[
+      {code:'475208', img:'images/P5.png',
+        en:{tag:'Materials', t:'Iron Scrap — Retail', d:'Retail supply of iron scrap from specialized stores for small and medium projects.'},
+        ar:{tag:'المواد', t:'الحديد الخردة — تجزئة', d:'بيع بالتجزئة للحديد الخردة من المتاجر المتخصصة للمشاريع الصغيرة والمتوسطة.'}},
+      {code:'475208', img:'images/P6.png',
+        en:{tag:'Materials', t:'Building Materials Scrap', d:'Reclaimed and scrap building materials — graded and ready for reuse.'},
+        ar:{tag:'المواد', t:'سكراب مواد البناء', d:'مواد بناء مستصلحة وسكراب — مصنفة وجاهزة لإعادة الاستخدام.'}}
+    ]
+  },
+  {
+    code:'681004',
+    en:{title:'Self-Storage & Commercial Warehouses', sub:'Self-storage facilities and public commercial warehouses'},
+    ar:{title:'المخازن التجارية العامة', sub:'مرافق التخزين الذاتي والمخازن التجارية العامة'},
+    items:[
+      {code:'681004', img:'images/P7.png',
+        en:{tag:'Storage', t:'Self-Storage Units', d:'Secure, accessible self-storage for personal and business use.'},
+        ar:{tag:'التخزين', t:'وحدات التخزين الذاتي', d:'تخزين ذاتي آمن وسهل الوصول للاستخدام الشخصي والتجاري.'}},
+      {code:'681004', img:'images/P8.png',
+        en:{tag:'Storage', t:'Public Commercial Warehouses', d:'Large-scale commercial warehousing with flexible terms.'},
+        ar:{tag:'التخزين', t:'المخازن التجارية العامة', d:'مستودعات تجارية واسعة النطاق بشروط مرنة.'}}
+    ]
+  }
+];
+
+/* Import — 2 authorized items */
 const imports = [
   {code:'20060', img:'images/20060.png',
     en:{t:'Waste, Scrap & Recycling Materials', d:'Authorized import of recyclable waste and scrap materials for processing and re-use.'},
@@ -1394,7 +1409,7 @@ const imports = [
     ar:{t:'سكراب مواد البناء', d:'يشمل الحديد الخردة — يُستورد للتجارة وإعادة التدوير والتوريد الصناعي.'}}
 ];
 
-/* Gallery uses your local images */
+/* Gallery — all local images */
 const gallery = [
   {cat:'construction', img:'images/P1.png', en:'Residential construction', ar:'بناء سكني'},
   {cat:'construction', img:'images/P2.png', en:'Commercial construction', ar:'إنشاءات تجارية'},
@@ -1424,9 +1439,15 @@ const marqueeItems = {
 
 let LANG = 'en';
 
-/* Image helper: add onerror fallback (tries alternate extensions) */
 function imgTag(src, alt, cls){
   return `<img src="${src}" alt="${alt}" loading="lazy" class="${cls||''}" onerror="imgFallback(this)">`;
+}
+function imgFallback(img){
+  if(img.dataset.fb) return;
+  img.dataset.fb = '1';
+  const src = img.getAttribute('src') || '';
+  const base = src.replace(/\.[^.]+$/,'');
+  img.src = base + '.jpg';
 }
 
 /* Renderers */
@@ -1483,22 +1504,26 @@ function importCard(i){
     <p>${l.d}</p>
   </div>`;
 }
-
-/* Fallback: try .jpg, .PNG, .jpeg etc. if main file fails */
-function imgFallback(img){
-  if(img.dataset.fb) return;
-  img.dataset.fb = '1';
-  const src = img.getAttribute('src') || '';
-  const base = src.replace(/\.[^.]+$/,'');
-  img.src = base + '.jpg';
+function productGroupBlock(g){
+  const l = g[LANG];
+  return `<div class="prod-group">
+    <div class="prod-group-head" data-code="${g.code}">
+      <h3>${l.title}</h3>
+      <div class="pg-code">${LANG==='ar'?'رمز النشاط':'Activity Code'} ${g.code}</div>
+    </div>
+    <div class="products-grid">${g.items.map(productCard).join('')}</div>
+  </div>`;
 }
 
 function renderAll(){
   document.getElementById('homeSectorGrid').innerHTML = sectors.map(homeSectorCard).join('');
-  document.getElementById('homeProducts').innerHTML = products.slice(0,4).map(homeProductCard).join('');
+  /* Home products: 4 CR activities × 1 first product each = 4 cards */
+  const homeItems = productGroups.map(g=>g.items[0]);
+  document.getElementById('homeProducts').innerHTML = homeItems.map(homeProductCard).join('');
   document.getElementById('sectorsPageGrid').innerHTML = sectors.map(sectorCard).join('');
   document.getElementById('servicesPageGrid').innerHTML = services.map(serviceCard).join('');
-  document.getElementById('productsPageGrid').innerHTML = products.map(productCard).join('');
+  document.getElementById('sectorServicesGrid').innerHTML = sectorServices.map(serviceCard).join('');
+  document.getElementById('productsPageGrid').innerHTML = productGroups.map(productGroupBlock).join('');
   document.getElementById('importPageGrid').innerHTML = imports.map(importCard).join('');
   const track = document.getElementById('marqueeTrack');
   const arr = marqueeItems[LANG];
@@ -1559,17 +1584,12 @@ const statusTxt = document.getElementById('videoStatusTxt');
 
 function playVideo(){
   if(!video) return;
-  video.muted = true;
-  video.setAttribute('muted','');
-  video.playsInline = true;
-  video.setAttribute('playsinline','');
+  video.muted = true; video.setAttribute('muted','');
+  video.playsInline = true; video.setAttribute('playsinline','');
   const p = video.play();
   if(p && p.catch) p.catch(()=>{});
 }
-function togglePlay(){
-  if(!video) return;
-  if(video.paused){ playVideo(); } else { video.pause(); }
-}
+function togglePlay(){ if(!video) return; if(video.paused){ playVideo(); } else { video.pause(); } }
 function updatePlayState(){
   if(!video || !playIcon) return;
   if(video.paused){ playIcon.className = 'fas fa-play'; playBtn.classList.remove('hidden'); }
@@ -1580,9 +1600,7 @@ if(video){
   video.addEventListener('pause', updatePlayState);
   video.addEventListener('error', ()=>{ statusEl.classList.add('show'); statusTxt.textContent = 'Video not found — check bb.mp4'; });
   video.addEventListener('canplay', ()=>{ statusEl.classList.remove('show'); });
-  window.addEventListener('load', ()=>{
-    playVideo(); setTimeout(playVideo, 300); setTimeout(playVideo, 1200); setTimeout(updatePlayState, 1500);
-  });
+  window.addEventListener('load', ()=>{ playVideo(); setTimeout(playVideo, 300); setTimeout(playVideo, 1200); setTimeout(updatePlayState, 1500); });
   const kick = ()=>{ playVideo(); };
   document.addEventListener('click', kick, {once:true});
   document.addEventListener('touchstart', kick, {once:true});
