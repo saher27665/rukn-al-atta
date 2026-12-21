@@ -7,7 +7,7 @@
 <meta name="description" content="Rukn Al-Ataa Trading & Investment Co. LLC — CR 1638131 — Construction, building materials, recycling, logistics, housewares and industrial services in the Sultanate of Oman.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="icon" type="image/jpeg" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -30,6 +30,114 @@ img{max-width:100%;display:block;height:auto}
 a{text-decoration:none;color:inherit;cursor:pointer}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.06;letter-spacing:-.01em;color:var(--plum)}
+
+/* ============================================================
+   LOGO CLEANUP — remove white box/border around logo
+   - no background box
+   - no border-radius white frame
+   - mix-blend-mode:multiply removes white bg on light surfaces
+   ============================================================ */
+.brand img,
+.brand-logo,
+.foot-brand img,
+.cine-stamp img,
+.header-logo img {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+/* ============================================================
+   OPTION B — POORA HEADER WHITE
+   ============================================================ */
+
+/* Header background white */
+header.site-head {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid rgba(197,160,89,.35) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06) !important;
+}
+header.site-head.scrolled {
+  box-shadow: 0 8px 30px rgba(0,0,0,.10) !important;
+}
+
+/* Logo ke around bhi white (blend/filter hata do) */
+header.site-head .brand img {
+  background: #FFFFFF !important;
+  border: none !important;
+  padding: 0 !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
+
+/* Brand text — dark plum on white */
+header.site-head .brand-text .bn {
+  color: #241426 !important;
+}
+header.site-head .brand-text .bn em {
+  color: #9A7835 !important;   /* gold dark on white */
+}
+header.site-head .brand-text .bs {
+  color: #756A78 !important;   /* muted grey */
+}
+
+/* Nav links — dark */
+nav.main-nav a {
+  color: #241426 !important;
+  border-bottom-color: transparent !important;
+}
+nav.main-nav a:hover {
+  color: #9A7835 !important;
+  border-bottom-color: #C5A059 !important;
+}
+nav.main-nav a.active {
+  color: #9A7835 !important;
+  border-bottom-color: #C5A059 !important;
+}
+
+/* Lang toggle — dark text on white */
+.lang-toggle {
+  color: #241426 !important;
+  border: 1px solid rgba(197,160,89,.6) !important;
+  background: transparent !important;
+}
+.lang-toggle:hover {
+  background: #C5A059 !important;
+  color: #170B18 !important;
+}
+
+/* Get in Touch button — same gold, thoda contrast */
+header.site-head .btn-gold {
+  box-shadow: 0 8px 24px rgba(197,160,89,.35) !important;
+}
+
+/* Menu button (mobile) — dark plum on white */
+.menu-btn {
+  background: #241426 !important;
+  color: #E6C988 !important;
+}
+
+/* On dark header: use screen/lighten so white bg disappears */
+header.site-head .brand img {
+  mix-blend-mode: screen;
+  filter: brightness(1.08) contrast(1.05);
+}
+
+/* On light footer / plain areas: multiply to remove white bg */
+footer.site-foot .foot-brand img {
+  mix-blend-mode: screen;
+  filter: brightness(1.08) contrast(1.05);
+}
+
+/* Hero stamp on dark */
+.cine-stamp img {
+  mix-blend-mode: screen;
+  filter: brightness(1.08) contrast(1.05);
+}
+
+/* Fallback: if user replaces with transparent PNG, everything works too */
+
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:9999;background:linear-gradient(90deg,var(--gold),var(--rose-2),var(--gold-2));box-shadow:0 0 18px rgba(197,160,89,.65);transition:width .1s}
 .topbar{background:var(--plum-3);color:var(--stone);padding:9px 40px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap;gap:8px;position:relative;z-index:60}
 .topbar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -43,7 +151,7 @@ header.site-head{position:sticky;top:0;z-index:80;background:rgba(23,11,24,.94);
 header.site-head.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .nav-wrap{max-width:1320px;margin:0 auto;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
-.brand img{height:58px;width:auto;object-fit:contain;border-radius:6px;background:rgba(246,242,235,.95);padding:4px}
+.brand img{height:58px;width:auto;object-fit:contain}
 .brand-text .bn{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.55rem;letter-spacing:.02em;color:var(--stone);line-height:1}
 html[dir="rtl"] .brand-text .bn{font-family:'Noto Kufi Arabic',sans-serif;font-size:1.1rem}
 .brand-text .bn em{font-style:italic;color:var(--gold-2)}
@@ -103,7 +211,7 @@ html[dir="rtl"] .cine-left .ar-line{display:none}
 .cine-scroll .line{width:1px;height:42px;background:linear-gradient(180deg,var(--gold),transparent);animation:scrollLine 2s ease-in-out infinite}
 @keyframes scrollLine{0%,100%{transform:scaleY(.4);opacity:.35}50%{transform:scaleY(1);opacity:1}}
 .cine-stamp{position:absolute;right:40px;bottom:40px;z-index:6;display:flex;align-items:center;gap:12px;background:rgba(23,11,24,.76);border:1px solid rgba(230,201,136,.42);padding:10px 16px;backdrop-filter:blur(8px);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.cine-stamp img{height:36px;width:auto;border-radius:4px;background:rgba(246,242,235,.95);padding:3px}
+.cine-stamp img{height:36px;width:auto}
 .cine-stamp .cs-name{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--stone);line-height:1;font-weight:700}
 .cine-stamp .cs-sub{font-family:'JetBrains Mono',monospace;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);margin-top:3px}
 .video-status{position:absolute;left:40px;bottom:40px;z-index:6;background:rgba(23,11,24,.76);border:1px solid rgba(230,201,136,.42);padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);display:none;gap:8px;align-items:center;backdrop-filter:blur(8px)}
@@ -227,7 +335,7 @@ html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
 .sector p{font-size:.76rem;color:var(--muted);line-height:1.6;margin-bottom:10px}
 .sector .code{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.16em;color:var(--gold-3);text-transform:uppercase}
 
-/* SERVICES (includes sector-level services) */
+/* SERVICES */
 .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .service{display:flex;gap:20px;background:var(--white);border:1px solid var(--line);padding:26px;transition:.35s;position:relative;overflow:hidden}
 .service:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
@@ -236,7 +344,7 @@ html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
 .service p{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:12px}
 .service .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-2);background:var(--stone-2);padding:5px 12px;border:1px solid var(--line);margin-right:6px}
 
-/* PRODUCTS — grouped by CR activity */
+/* PRODUCTS */
 .prod-groups{display:flex;flex-direction:column;gap:48px}
 .prod-group{position:relative}
 .prod-group-head{
@@ -335,7 +443,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 .foot-inner{max-width:1240px;margin:0 auto;position:relative;z-index:2}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(197,160,89,.25)}
 .foot-brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.foot-brand img{height:56px;width:auto;border-radius:6px;background:rgba(246,242,235,.95);padding:3px}
+.foot-brand img{height:56px;width:auto}
 .foot-brand .bn{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--stone);line-height:1;font-weight:700}
 .foot-brand .bs{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(230,201,136,.7);margin-top:3px}
 .foot-about{font-size:.82rem;color:rgba(246,242,235,.62);line-height:1.75;max-width:320px}
@@ -597,7 +705,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- TOP BAR — CR public -->
+<!-- TOP BAR -->
 <div class="topbar">
   <div class="tb-left">
     <span><span class="dot"></span> <span data-i18n="top.cr">CR No. 1638131 · Active</span></span>
@@ -763,7 +871,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     </div>
   </section>
 
-  <!-- PRODUCTS PREVIEW (8 products, grouped by 4 CR activities) -->
+  <!-- PRODUCTS -->
   <section class="section alt">
     <div class="section-inner">
       <div class="section-head">
@@ -909,7 +1017,6 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     </div>
   </div>
 
-  <!-- CR Detailed Activities (4) -->
   <section class="section">
     <div class="section-inner">
       <div class="section-head center">
@@ -922,7 +1029,6 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     </div>
   </section>
 
-  <!-- Sector-level services (S13, S32, S44, S70) -->
   <section class="section alt">
     <div class="section-inner">
       <div class="section-head center">
@@ -936,7 +1042,6 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     </div>
   </section>
 
-  <!-- Process -->
   <section class="section">
     <div class="section-inner">
       <div class="section-head center">
@@ -955,7 +1060,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   </section>
 </div>
 
-<!-- PAGE: PRODUCTS — Grouped by 4 CR Activities (8 products) -->
+<!-- PAGE: PRODUCTS -->
 <div class="page" id="page-products">
   <div class="page-head">
     <div class="page-head-inner">
@@ -1311,7 +1416,6 @@ const sectors = [
     ar:{t:'ورش إصلاح المركبات', d:'صيانة وإصلاح المركبات.'}}
 ];
 
-/* 4 CR-detailed activities */
 const services = [
   {n:'01', code:'410001',
     en:{t:'Building Construction', d:'General construction of residential and non-residential buildings, executed to Omani standards with quality and safety at the core.'},
@@ -1327,7 +1431,6 @@ const services = [
     ar:{t:'المخازن التجارية العامة', d:'مخازن تجارية عامة ومرافق تخزين ذاتي آمنة وسهلة الوصول للأفراد والشركات.'}}
 ];
 
-/* Sector-level services (moved from Products) */
 const sectorServices = [
   {n:'05', code:'S32',
     en:{t:'Household Goods', d:'Everyday housewares and home essentials for retail and wholesale — supplied under our Housewares Trade sector.'},
@@ -1343,7 +1446,6 @@ const sectorServices = [
     ar:{t:'جمع النفايات', d:'جمع مجدول للنفايات التجارية والصناعية — ضمن قطاع جمع ومعالجة النفايات.'}}
 ];
 
-/* 8 Products — grouped into 4 CR activities */
 const productGroups = [
   {
     code:'410001',
@@ -1399,7 +1501,6 @@ const productGroups = [
   }
 ];
 
-/* Import — 2 authorized items */
 const imports = [
   {code:'20060', img:'images/20060.png',
     en:{t:'Waste, Scrap & Recycling Materials', d:'Authorized import of recyclable waste and scrap materials for processing and re-use.'},
@@ -1409,7 +1510,6 @@ const imports = [
     ar:{t:'سكراب مواد البناء', d:'يشمل الحديد الخردة — يُستورد للتجارة وإعادة التدوير والتوريد الصناعي.'}}
 ];
 
-/* Gallery — all local images */
 const gallery = [
   {cat:'construction', img:'images/P1.png', en:'Residential construction', ar:'بناء سكني'},
   {cat:'construction', img:'images/P2.png', en:'Commercial construction', ar:'إنشاءات تجارية'},
@@ -1450,7 +1550,6 @@ function imgFallback(img){
   img.src = base + '.jpg';
 }
 
-/* Renderers */
 function sectorCard(s){
   const l = s[LANG];
   return `<div class="sector">
@@ -1517,7 +1616,6 @@ function productGroupBlock(g){
 
 function renderAll(){
   document.getElementById('homeSectorGrid').innerHTML = sectors.map(homeSectorCard).join('');
-  /* Home products: 4 CR activities × 1 first product each = 4 cards */
   const homeItems = productGroups.map(g=>g.items[0]);
   document.getElementById('homeProducts').innerHTML = homeItems.map(homeProductCard).join('');
   document.getElementById('sectorsPageGrid').innerHTML = sectors.map(sectorCard).join('');
