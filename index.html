@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rukn Al-Ataa Trading & Investment Co. LLC — Muscat, Oman</title>
-<meta name="description" content="Rukn Al-Ataa Trading & Investment Co. LLC — CR 1638131 — Construction, building materials, recycling, logistics, housewares and industrial services in the Sultanate of Oman.">
+<meta name="description" content="Rukn Al-Ataa Trading & Investment Co. LLC — Construction, building materials, recycling, logistics, housewares and industrial services in the Sultanate of Oman.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="icon" type="image/png" href="logo.png">
@@ -31,114 +31,19 @@ a{text-decoration:none;color:inherit;cursor:pointer}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.06;letter-spacing:-.01em;color:var(--plum)}
 
-/* ============================================================
-   LOGO CLEANUP — remove white box/border around logo
-   - no background box
-   - no border-radius white frame
-   - mix-blend-mode:multiply removes white bg on light surfaces
-   ============================================================ */
-.brand img,
-.brand-logo,
-.foot-brand img,
-.cine-stamp img,
-.header-logo img {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
+/* LOGO CLEANUP */
+.brand img,.foot-brand img,.cine-stamp img{
+  background:transparent !important;border:none !important;border-radius:0 !important;
+  padding:0 !important;box-shadow:none !important;
 }
-/* ============================================================
-   OPTION B — POORA HEADER WHITE
-   ============================================================ */
-
-/* Header background white */
-header.site-head {
-  background: #FFFFFF !important;
-  border-bottom: 1px solid rgba(197,160,89,.35) !important;
-  box-shadow: 0 2px 12px rgba(0,0,0,.06) !important;
+/* On dark areas, remove white bg of logo */
+footer.site-foot .foot-brand img,.cine-stamp img{
+  mix-blend-mode:screen;filter:brightness(1.08) contrast(1.05);
 }
-header.site-head.scrolled {
-  box-shadow: 0 8px 30px rgba(0,0,0,.10) !important;
-}
-
-/* Logo ke around bhi white (blend/filter hata do) */
-header.site-head .brand img {
-  background: #FFFFFF !important;
-  border: none !important;
-  padding: 0 !important;
-  mix-blend-mode: normal !important;
-  filter: none !important;
-}
-
-/* Brand text — dark plum on white */
-header.site-head .brand-text .bn {
-  color: #241426 !important;
-}
-header.site-head .brand-text .bn em {
-  color: #9A7835 !important;   /* gold dark on white */
-}
-header.site-head .brand-text .bs {
-  color: #756A78 !important;   /* muted grey */
-}
-
-/* Nav links — dark */
-nav.main-nav a {
-  color: #241426 !important;
-  border-bottom-color: transparent !important;
-}
-nav.main-nav a:hover {
-  color: #9A7835 !important;
-  border-bottom-color: #C5A059 !important;
-}
-nav.main-nav a.active {
-  color: #9A7835 !important;
-  border-bottom-color: #C5A059 !important;
-}
-
-/* Lang toggle — dark text on white */
-.lang-toggle {
-  color: #241426 !important;
-  border: 1px solid rgba(197,160,89,.6) !important;
-  background: transparent !important;
-}
-.lang-toggle:hover {
-  background: #C5A059 !important;
-  color: #170B18 !important;
-}
-
-/* Get in Touch button — same gold, thoda contrast */
-header.site-head .btn-gold {
-  box-shadow: 0 8px 24px rgba(197,160,89,.35) !important;
-}
-
-/* Menu button (mobile) — dark plum on white */
-.menu-btn {
-  background: #241426 !important;
-  color: #E6C988 !important;
-}
-
-/* On dark header: use screen/lighten so white bg disappears */
-header.site-head .brand img {
-  mix-blend-mode: screen;
-  filter: brightness(1.08) contrast(1.05);
-}
-
-/* On light footer / plain areas: multiply to remove white bg */
-footer.site-foot .foot-brand img {
-  mix-blend-mode: screen;
-  filter: brightness(1.08) contrast(1.05);
-}
-
-/* Hero stamp on dark */
-.cine-stamp img {
-  mix-blend-mode: screen;
-  filter: brightness(1.08) contrast(1.05);
-}
-
-/* Fallback: if user replaces with transparent PNG, everything works too */
 
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:9999;background:linear-gradient(90deg,var(--gold),var(--rose-2),var(--gold-2));box-shadow:0 0 18px rgba(197,160,89,.65);transition:width .1s}
+
+/* TOP BAR */
 .topbar{background:var(--plum-3);color:var(--stone);padding:9px 40px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap;gap:8px;position:relative;z-index:60}
 .topbar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .topbar .tb-left,.topbar .tb-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -147,24 +52,28 @@ footer.site-foot .foot-brand img {
 .topbar .dot{width:6px;height:6px;border-radius:50%;background:var(--rose-2);display:inline-block;margin-right:6px;box-shadow:0 0 10px var(--rose-2);animation:pulse 2.4s infinite}
 html[dir="rtl"] .topbar .dot{margin-right:0;margin-left:6px}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-header.site-head{position:sticky;top:0;z-index:80;background:rgba(23,11,24,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(197,160,89,.28);transition:.35s}
-header.site-head.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.35)}
+
+/* HEADER — white */
+header.site-head{position:sticky;top:0;z-index:80;background:#FFFFFF;border-bottom:1px solid rgba(197,160,89,.35);box-shadow:0 2px 12px rgba(0,0,0,.06);transition:.35s}
+header.site-head.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.10)}
 .nav-wrap{max-width:1320px;margin:0 auto;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .brand img{height:58px;width:auto;object-fit:contain}
-.brand-text .bn{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.55rem;letter-spacing:.02em;color:var(--stone);line-height:1}
+.brand-text .bn{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.55rem;letter-spacing:.02em;color:var(--plum);line-height:1}
 html[dir="rtl"] .brand-text .bn{font-family:'Noto Kufi Arabic',sans-serif;font-size:1.1rem}
-.brand-text .bn em{font-style:italic;color:var(--gold-2)}
-.brand-text .bs{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,242,235,.6);margin-top:3px}
+.brand-text .bn em{font-style:italic;color:var(--gold-3)}
+.brand-text .bs{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 html[dir="rtl"] .brand-text .bs{letter-spacing:0;font-family:'Noto Kufi Arabic',sans-serif;font-size:.6rem}
 nav.main-nav ul{display:flex;gap:2px;list-style:none;align-items:center}
-nav.main-nav a{padding:9px 12px;font-size:.74rem;font-weight:500;color:rgba(246,242,235,.82);transition:.3s;position:relative;letter-spacing:.03em;text-transform:uppercase;border-bottom:2px solid transparent}
-nav.main-nav a:hover{color:var(--gold-2);border-bottom-color:var(--gold-2)}
-nav.main-nav a.active{color:var(--gold-2);border-bottom-color:var(--gold);font-weight:600}
+nav.main-nav a{padding:9px 12px;font-size:.74rem;font-weight:500;color:var(--plum);transition:.3s;position:relative;letter-spacing:.03em;text-transform:uppercase;border-bottom:2px solid transparent}
+nav.main-nav a:hover{color:var(--gold-3);border-bottom-color:var(--gold)}
+nav.main-nav a.active{color:var(--gold-3);border-bottom-color:var(--gold);font-weight:600}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.lang-toggle{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;padding:8px 12px;border:1px solid var(--line-gold);color:var(--stone);transition:.3s;background:rgba(23,11,24,.5);font-weight:600}
+.lang-toggle{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;padding:8px 12px;border:1px solid rgba(197,160,89,.6);color:var(--plum);transition:.3s;background:transparent;font-weight:600}
 .lang-toggle:hover{background:var(--gold);color:var(--plum-3)}
-.menu-btn{display:none;width:42px;height:42px;background:var(--gold);color:var(--plum-3);align-items:center;justify-content:center;font-size:.95rem;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.menu-btn{display:none;width:42px;height:42px;background:var(--plum);color:var(--gold-2);align-items:center;justify-content:center;font-size:.95rem;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+
+/* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:.35s;position:relative;overflow:hidden;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 html[dir="rtl"] .btn{font-family:'Noto Kufi Arabic',sans-serif;letter-spacing:0;text-transform:none;font-size:.78rem}
 .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3));color:var(--plum-3);box-shadow:var(--shadow-gold)}
@@ -175,9 +84,13 @@ html[dir="rtl"] .btn{font-family:'Noto Kufi Arabic',sans-serif;letter-spacing:0;
 .btn-outline:hover{background:var(--plum);color:var(--stone);transform:translateY(-2px)}
 .btn-outline-light{border:1.5px solid rgba(246,242,235,.55);color:var(--stone);background:rgba(23,11,24,.35);backdrop-filter:blur(6px)}
 .btn-outline-light:hover{background:var(--gold);border-color:var(--gold);color:var(--plum-3);transform:translateY(-2px)}
+
+/* PAGES */
 .page{display:none}
 .page.active{display:block;animation:fadeIn .4s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
 .cine-hero{position:relative;width:100%;height:calc(100vh - 118px);min-height:620px;max-height:920px;overflow:hidden;background:#120814;display:flex;align-items:center;justify-content:center}
 .cine-hero video.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:.8;filter:saturate(.95) contrast(1.08) brightness(.8);pointer-events:none}
 .cine-hero .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(23,11,24,.95) 0%,rgba(23,11,24,.72) 38%,rgba(23,11,24,.25) 68%,rgba(23,11,24,.58) 100%),linear-gradient(180deg,rgba(23,11,24,.35) 0%,transparent 35%,transparent 65%,rgba(23,11,24,.88) 100%)}
@@ -216,6 +129,8 @@ html[dir="rtl"] .cine-left .ar-line{display:none}
 .cine-stamp .cs-sub{font-family:'JetBrains Mono',monospace;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);margin-top:3px}
 .video-status{position:absolute;left:40px;bottom:40px;z-index:6;background:rgba(23,11,24,.76);border:1px solid rgba(230,201,136,.42);padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);display:none;gap:8px;align-items:center;backdrop-filter:blur(8px)}
 .video-status.show{display:flex}
+
+/* MARQUEE */
 .marquee{background:linear-gradient(90deg,var(--plum-3),var(--plum) 50%,var(--plum-3));border-top:1px solid rgba(197,160,89,.55);border-bottom:1px solid rgba(197,160,89,.55);overflow:hidden;padding:16px 0;position:relative}
 .marquee::before,.marquee::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
 .marquee::before{left:0;background:linear-gradient(90deg,var(--plum-3),transparent)}
@@ -228,6 +143,8 @@ html[dir="rtl"] .marquee-item{font-family:'Noto Kufi Arabic',sans-serif;font-sty
 @keyframes marquee{to{transform:translateX(-50%)}}
 html[dir="rtl"] .marquee-track{animation-name:marqueeRTL}
 @keyframes marqueeRTL{to{transform:translateX(50%)}}
+
+/* SECTIONS */
 .section{padding:90px 40px;position:relative}
 .section.alt{background:linear-gradient(180deg,var(--stone-2),var(--stone))}
 .section.dark{background:radial-gradient(ellipse at 80% 10%,rgba(197,160,89,.16),transparent 55%),linear-gradient(135deg,var(--plum-3),var(--plum));color:var(--stone)}
@@ -247,19 +164,21 @@ html[dir="rtl"] .section-head h2 em{font-style:normal}
 .section.dark .section-head .label{color:var(--gold-2)}
 .section.dark .section-head h2{color:var(--stone)}
 .section.dark .section-head h2 em{color:var(--gold-2)}
+
+/* WHO WE ARE */
 .who-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;position:relative}
 .who-visual{position:relative;padding:18px 0 26px 18px}
 html[dir="rtl"] .who-visual{padding:18px 18px 26px 0}
 .who-visual::before{content:'';position:absolute;top:0;left:0;width:82%;height:88%;border:2px solid var(--gold);z-index:0;pointer-events:none}
 html[dir="rtl"] .who-visual::before{left:auto;right:0}
-.who-visual::after{content:'EST. 2025 · MUSCAT · OMAN';position:absolute;right:-22px;top:38%;writing-mode:vertical-rl;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.32em;color:var(--gold-3);border-left:1px solid var(--line-gold);padding-left:10px;z-index:2}
+.who-visual::after{content:'MUSCAT · OMAN';position:absolute;right:-22px;top:38%;writing-mode:vertical-rl;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.32em;color:var(--gold-3);border-left:1px solid var(--line-gold);padding-left:10px;z-index:2}
 html[dir="rtl"] .who-visual::after{right:auto;left:-22px;border-left:none;border-right:1px solid var(--line-gold);padding-left:0;padding-right:10px}
 .who-photo-main{position:relative;z-index:1;aspect-ratio:4/4.6;overflow:hidden;box-shadow:var(--shadow-lg);background:var(--stone-2);border:6px solid var(--white)}
 .who-photo-main img{width:100%;height:100%;object-fit:cover;transition:.8s}
 .who-photo-main:hover img{transform:scale(1.06)}
 .who-plaque{position:absolute;bottom:0;right:14px;z-index:3;background:var(--plum-3);color:var(--stone);padding:18px 22px;border-left:3px solid var(--gold);box-shadow:var(--shadow-lg);min-width:150px}
 html[dir="rtl"] .who-plaque{right:auto;left:14px;border-left:none;border-right:3px solid var(--gold)}
-.who-plaque .num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;line-height:1;color:var(--gold-2)}
+.who-plaque .num{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;line-height:1;color:var(--gold-2)}
 .who-plaque .lbl{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,242,235,.72);margin-top:5px}
 .who-copy .eyebrow-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .who-copy .eyebrow-row .bar{width:36px;height:2px;background:var(--gold)}
@@ -278,6 +197,8 @@ html[dir="rtl"] .ledger-row:hover{padding-left:10px;padding-right:16px}
 .ledger-row .lr-v{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--plum-3);text-align:right}
 html[dir="rtl"] .ledger-row .lr-v{text-align:left}
 .who-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* HOW WE WORK */
 .work-editorial{background:linear-gradient(180deg,var(--stone) 0%,var(--stone-2) 100%);padding:96px 40px;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .work-editorial::before{content:'PROCESS';position:absolute;top:18px;right:40px;font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,12vw,10rem);font-weight:700;line-height:1;color:rgba(36,20,38,.035);pointer-events:none;letter-spacing:.04em}
 .we-head{max-width:1240px;margin:0 auto 56px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;position:relative;z-index:2}
@@ -299,30 +220,40 @@ html[dir="rtl"] .we-head .we-note{border-left:none;border-right:2px solid var(--
 .we-card h4{font-size:1.3rem;color:var(--plum-3);margin-bottom:8px}
 .we-card p{font-size:.82rem;color:var(--muted);line-height:1.7}
 .we-card .we-foot{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-3);display:flex;align-items:center;justify-content:space-between}
+
+/* COLORFUL INNER PAGES */
+.page-head{position:relative;overflow:hidden;padding:130px 40px 96px;background:linear-gradient(135deg,var(--plum-3),var(--plum) 55%,var(--plum-2));color:var(--stone);border-bottom:1px solid rgba(197,160,89,.4)}
+.page-head::before{content:'';position:absolute;inset:0;background-image:url('images/who-we-are.png');background-size:cover;background-position:center;opacity:.22;mix-blend-mode:luminosity}
+.page-head::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--rose-2),var(--gold))}
+.page-head-inner{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.page-head .crumbs{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,242,235,.78);margin-bottom:16px}
+.page-head .crumbs span{color:var(--gold-2)}
+.page-head h1{font-size:clamp(2rem,4.4vw,3.4rem);color:var(--stone);line-height:1.05;margin-bottom:12px}
+.page-head h1 em{color:var(--gold-2);font-style:italic}
+.page-head p{color:rgba(246,242,235,.88);max-width:620px;font-size:.95rem;line-height:1.8}
+
+/* ABOUT */
 .about-intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
-.pillar{background:var(--white);border:1px solid var(--line);padding:28px 24px;position:relative;transition:.35s;box-shadow:var(--shadow-sm)}
-.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
-.pillar .p-ico{width:44px;height:44px;background:var(--plum-3);color:var(--gold-2);display:grid;place-items:center;font-size:1rem;margin-bottom:16px;border:1px solid var(--gold)}
-.pillar h4{font-size:1.25rem;color:var(--plum-3);margin-bottom:8px}
-.pillar p{font-size:.84rem;color:var(--muted);line-height:1.75}
-.about-vm{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
-.vm-card{background:var(--plum-3);color:var(--stone);padding:32px 28px;position:relative;overflow:hidden;border-left:3px solid var(--gold)}
-html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
-.vm-card h4{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--gold-2);margin-bottom:10px}
-.vm-card p{font-size:.86rem;color:rgba(246,242,235,.8);line-height:1.8}
-.vm-card::after{content:'';position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border:1px solid rgba(197,160,89,.2);border-radius:50%}
-.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .about-copy h3{font-size:1.9rem;margin-bottom:18px}
 .about-copy p{color:var(--muted);margin-bottom:16px;line-height:1.85}
 .about-copy p strong{color:var(--plum);font-weight:600}
-.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fact{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);padding:16px 18px;transition:.3s}
-.fact:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-left-color:var(--rose)}
-.fact .k{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.fact .v{font-weight:600;color:var(--plum);font-size:.95rem}
+.about-vm{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.vm-card{background:linear-gradient(135deg,var(--plum),var(--plum-3));color:var(--stone);padding:32px 28px;position:relative;overflow:hidden;border-left:3px solid var(--gold);transition:.35s}
+html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
+.vm-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.vm-card h4{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--gold-2);margin-bottom:10px}
+.vm-card p{font-size:.86rem;color:rgba(246,242,235,.85);line-height:1.8}
+.vm-card::after{content:'';position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border:1px solid rgba(197,160,89,.25);border-radius:50%}
+.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.pillar{background:linear-gradient(160deg,var(--white),var(--stone));border:1px solid var(--line);padding:28px 24px;position:relative;transition:.35s;box-shadow:var(--shadow-sm);border-top:3px solid var(--gold)}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold);border-top-color:var(--rose)}
+.pillar .p-ico{width:44px;height:44px;background:linear-gradient(135deg,var(--plum),var(--plum-3));color:var(--gold-2);display:grid;place-items:center;font-size:1rem;margin-bottom:16px;border:1px solid var(--gold)}
+.pillar h4{font-size:1.25rem;color:var(--plum-3);margin-bottom:8px}
+.pillar p{font-size:.84rem;color:var(--muted);line-height:1.75}
+
+/* SECTORS */
 .sector-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.sector{background:var(--white);border:1px solid var(--line);padding:22px 18px;transition:.35s;position:relative;overflow:hidden}
+.sector{background:var(--white);border:1px solid var(--line);padding:22px 18px;transition:.35s;position:relative;overflow:hidden;border-radius:2px}
 .sector::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--rose));transform:scaleX(0);transform-origin:left;transition:.4s}
 .sector:hover::before{transform:scaleX(1)}
 .sector:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
@@ -337,8 +268,10 @@ html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
 
 /* SERVICES */
 .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.service{display:flex;gap:20px;background:var(--white);border:1px solid var(--line);padding:26px;transition:.35s;position:relative;overflow:hidden}
-.service:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
+.service{display:flex;gap:20px;background:var(--white);border:1px solid var(--line);padding:26px;transition:.35s;position:relative;overflow:hidden;border-left:4px solid var(--gold)}
+html[dir="rtl"] .service{border-left:none;border-right:4px solid var(--gold)}
+.service:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold);border-left-color:var(--rose)}
+html[dir="rtl"] .service:hover{border-left-color:var(--line-gold);border-right-color:var(--rose)}
 .service .num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1;min-width:48px}
 .service h3{font-size:1.1rem;margin-bottom:8px;color:var(--plum-3)}
 .service p{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:12px}
@@ -349,15 +282,15 @@ html[dir="rtl"] .vm-card{border-left:none;border-right:3px solid var(--gold)}
 .prod-group{position:relative}
 .prod-group-head{
   display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:18px 24px;margin-bottom:22px;
+  padding:20px 26px;margin-bottom:22px;
   background:linear-gradient(135deg,var(--plum),var(--plum-3));
   color:var(--stone);
-  border-left:4px solid var(--gold);
+  border-left:5px solid var(--gold);
   position:relative;overflow:hidden;
 }
-html[dir="rtl"] .prod-group-head{border-left:none;border-right:4px solid var(--gold)}
-.prod-group-head::after{content:attr(data-code);position:absolute;right:20px;top:50%;transform:translateY(-50%);
-  font-family:'JetBrains Mono',monospace;font-size:2.6rem;font-weight:700;color:rgba(230,201,136,.14);letter-spacing:.05em;pointer-events:none}
+html[dir="rtl"] .prod-group-head{border-left:none;border-right:5px solid var(--gold)}
+.prod-group-head::after{content:'';position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(197,160,89,.2),transparent 70%);pointer-events:none}
 .prod-group-head h3{font-size:1.5rem;color:var(--stone);line-height:1.05;position:relative;z-index:2}
 .prod-group-head h3 em{font-style:italic;color:var(--gold-2)}
 .prod-group-head .pg-code{
@@ -366,7 +299,7 @@ html[dir="rtl"] .prod-group-head{border-left:none;border-right:4px solid var(--g
 }
 .prod-group .products-grid{grid-template-columns:repeat(2,1fr);gap:22px}
 .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
-.product{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column}
+.product{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column;border-radius:2px}
 .product:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--line-gold)}
 .product .p-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone-2)}
 .product .p-img img{width:100%;height:100%;object-fit:cover;transition:.7s}
@@ -378,8 +311,9 @@ html[dir="rtl"] .prod-group-head{border-left:none;border-right:4px solid var(--g
 .product .p-meta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-3)}
 .product .p-meta i{color:var(--rose)}
 
+/* IMPORT */
 .import-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.import-card{background:rgba(246,242,235,.07);border:1px solid rgba(230,201,136,.4);padding:32px;position:relative;overflow:hidden;transition:.35s}
+.import-card{background:rgba(246,242,235,.07);border:1px solid rgba(230,201,136,.4);padding:32px;position:relative;overflow:hidden;transition:.35s;border-radius:2px}
 .import-card:hover{background:rgba(246,242,235,.12);transform:translateY(-4px)}
 .import-card::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(197,160,89,.3),transparent 70%)}
 .import-card h3{color:var(--gold-2);font-size:1.3rem;margin-bottom:8px}
@@ -387,13 +321,17 @@ html[dir="rtl"] .prod-group-head{border-left:none;border-right:4px solid var(--g
 .import-card p{color:rgba(246,242,235,.8);font-size:.85rem;line-height:1.75}
 .import-card .im-img{width:100%;aspect-ratio:16/9;overflow:hidden;margin-bottom:18px;background:rgba(0,0,0,.2)}
 .import-card .im-img img{width:100%;height:100%;object-fit:cover}
+
+/* TIMELINE */
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
-.tl-step{background:var(--white);border:1px solid var(--line);padding:26px 20px;text-align:left;position:relative;box-shadow:var(--shadow-sm);transition:.35s}
+.tl-step{background:linear-gradient(160deg,var(--white),var(--stone));border:1px solid var(--line);padding:26px 20px;text-align:left;position:relative;box-shadow:var(--shadow-sm);transition:.35s;border-top:3px solid var(--gold)}
 html[dir="rtl"] .tl-step{text-align:right}
-.tl-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
-.tl-step .dot{width:44px;height:44px;margin:0 0 16px;background:var(--plum-3);border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--gold-2)}
+.tl-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold);border-top-color:var(--rose)}
+.tl-step .dot{width:44px;height:44px;margin:0 0 16px;background:linear-gradient(135deg,var(--plum),var(--plum-3));border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--gold-2)}
 .tl-step h4{font-size:1.15rem;margin-bottom:6px;color:var(--plum-3)}
 .tl-step p{font-size:.8rem;color:var(--muted);line-height:1.65}
+
+/* STATS */
 .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow-md);position:relative}
 .stats-strip::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--rose-2),var(--gold))}
 .stat{padding:36px 24px;border-right:1px dashed var(--line);transition:.35s}
@@ -402,33 +340,39 @@ html[dir="rtl"] .tl-step{text-align:right}
 .stat .v{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2.6rem;line-height:1;color:var(--plum-3);margin-bottom:8px}
 .stat .v em{color:var(--gold-3);font-style:italic}
 .stat .l{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* GALLERY */
 .gallery-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;justify-content:center}
-.gallery-tabs button{padding:10px 20px;background:var(--white);border:1.5px solid var(--line);color:var(--plum);font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;transition:.3s;font-weight:600}
-.gallery-tabs button:hover,.gallery-tabs button.active{background:var(--plum);color:var(--gold-2);border-color:var(--plum)}
+.gallery-tabs button{padding:10px 20px;background:var(--white);border:1.5px solid var(--line);color:var(--plum);font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;transition:.3s;font-weight:600;border-radius:2px}
+.gallery-tabs button:hover,.gallery-tabs button.active{background:linear-gradient(135deg,var(--plum),var(--plum-3));color:var(--gold-2);border-color:var(--plum)}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.gal-item{overflow:hidden;position:relative;aspect-ratio:1/1;background:var(--stone-2);cursor:pointer;transition:.4s}
+.gal-item{overflow:hidden;position:relative;aspect-ratio:1/1;background:var(--stone-2);cursor:pointer;transition:.4s;border-radius:2px}
 .gal-item:hover{transform:scale(1.02);box-shadow:var(--shadow-lg);z-index:2}
 .gal-item img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .gal-item:hover img{transform:scale(1.1)}
 .gal-item .gi-cap{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(180deg,transparent,rgba(23,11,24,.94));color:var(--stone);font-size:.78rem;font-weight:500;transform:translateY(100%);transition:.4s}
 .gal-item:hover .gi-cap{transform:translateY(0)}
+
+/* CTA */
 .cta-band{background:radial-gradient(ellipse at 15% 20%,rgba(197,160,89,.22),transparent 55%),linear-gradient(135deg,var(--plum-3),var(--plum) 70%);padding:60px 54px;color:var(--stone);display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
 .cta-band::before{content:'ركن';position:absolute;bottom:-70px;right:-10px;font-family:'Noto Kufi Arabic',sans-serif;font-size:13rem;font-weight:600;color:rgba(246,242,235,.045);line-height:1;pointer-events:none}
 .cta-band h2{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--stone);line-height:1.05;margin-bottom:14px}
 .cta-band h2 em{font-style:italic;color:var(--gold-2)}
 .cta-band p{color:rgba(246,242,235,.8);font-size:.95rem;line-height:1.8;max-width:520px}
 .cta-band .cta-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+/* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .contact-info{display:flex;flex-direction:column;gap:14px}
-.ci-item{display:flex;gap:16px;padding:20px 22px;background:var(--white);border:1px solid var(--line);transition:.35s}
-.ci-item:hover{transform:translateX(6px);border-color:var(--line-gold);box-shadow:var(--shadow-sm)}
+.ci-item{display:flex;gap:16px;padding:20px 22px;background:var(--white);border:1px solid var(--line);transition:.35s;border-left:3px solid var(--gold)}
+html[dir="rtl"] .ci-item{border-left:none;border-right:3px solid var(--gold)}
+.ci-item:hover{transform:translateX(6px);border-color:var(--line-gold);box-shadow:var(--shadow-sm);border-left-color:var(--rose)}
 .ci-item .ic{width:46px;height:46px;flex-shrink:0;background:linear-gradient(135deg,var(--plum),var(--plum-3));color:var(--gold-2);display:grid;place-items:center;font-size:1rem}
 .ci-item .k{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .ci-item .v{font-size:.92rem;color:var(--ink);font-weight:500;line-height:1.5;word-break:break-word}
 .ci-item .v a{color:var(--plum);transition:.3s}
 .ci-item .v a:hover{color:var(--gold-3)}
-.contact-panel{background:linear-gradient(160deg,var(--stone),var(--stone-2));border:1px solid var(--line);padding:36px;position:relative;overflow:hidden}
-.contact-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--plum))}
+.contact-panel{background:linear-gradient(160deg,var(--stone),var(--stone-2));border:1px solid var(--line);padding:36px;position:relative;overflow:hidden;border-top:3px solid var(--gold)}
 .contact-panel h3{font-size:1.5rem;margin-bottom:8px;color:var(--plum-3)}
 .contact-panel .sub{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-3);margin-bottom:26px}
 .form-group{margin-bottom:20px}
@@ -438,6 +382,8 @@ html[dir="rtl"] .tl-step{text-align:right}
 .form-group textarea{resize:vertical;min-height:90px}
 .contact-panel button[type="submit"]{margin-top:8px;padding:15px 34px;background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3));color:var(--plum-3);font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:.35s;box-shadow:var(--shadow-gold);display:inline-flex;align-items:center;gap:10px}
 .contact-panel button[type="submit"]:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(197,160,89,.55)}
+
+/* FOOTER */
 footer.site-foot{background:var(--plum-3);color:rgba(246,242,235,.78);padding:64px 40px 24px;position:relative;overflow:hidden}
 footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20px;font-family:'Cormorant Garamond',serif;font-size:16rem;font-weight:700;color:rgba(246,242,235,.03);line-height:1;pointer-events:none}
 .foot-inner{max-width:1240px;margin:0 auto;position:relative;z-index:2}
@@ -452,6 +398,8 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 .foot-col a:hover{color:var(--gold-2);padding-left:5px}
 .foot-bottom{padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,242,235,.42)}
 .foot-bottom .ar{font-family:'Noto Kufi Arabic',sans-serif;letter-spacing:0;text-transform:none}
+
+/* FLOATING */
 .float-btns{position:fixed;right:20px;bottom:20px;z-index:900;display:flex;flex-direction:column;gap:10px}
 .fbtn{width:50px;height:50px;display:grid;place-items:center;font-size:1.1rem;transition:.35s;box-shadow:var(--shadow-md)}
 .fbtn.wa{background:linear-gradient(135deg,#25D366,#1EA855);color:#fff}
@@ -459,24 +407,21 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 .fbtn.top{background:var(--plum);color:var(--gold-2);border:1px solid rgba(197,160,89,.4);opacity:0;pointer-events:none}
 .fbtn.top.show{opacity:1;pointer-events:auto}
 .fbtn.top:hover{background:var(--gold);color:var(--plum-3);transform:translateY(-4px)}
+
+/* TOAST */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--plum-3);color:var(--stone);padding:14px 26px;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.1em;z-index:9999;opacity:0;transition:.4s;border:1px solid rgba(197,160,89,.5);box-shadow:var(--shadow-lg);max-width:90vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* MOBILE DRAWER */
 .mobile-drawer{position:fixed;inset:0;z-index:2000;background:rgba(23,11,24,.97);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:.4s;padding:60px 20px}
 .mobile-drawer.open{opacity:1;pointer-events:auto}
 .mobile-drawer a{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--stone);padding:10px 24px;transition:.3s;cursor:pointer;font-weight:700}
 .mobile-drawer a:hover{color:var(--gold-2);transform:scale(1.05)}
 .mobile-drawer .close{position:absolute;top:24px;right:24px;width:46px;height:46px;background:var(--gold);color:var(--plum-3);display:grid;place-items:center;font-size:1.1rem}
-.page-head{position:relative;overflow:hidden;padding:110px 40px 80px;background:linear-gradient(135deg,var(--plum-3),var(--plum) 70%);color:var(--stone);border-bottom:1px solid rgba(197,160,89,.4)}
-.page-head::before{content:'';position:absolute;inset:0;background-image:url('images/who-we-are.png');background-size:cover;background-position:center;opacity:.18;mix-blend-mode:luminosity}
-.page-head::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--rose-2),var(--gold))}
-.page-head-inner{max-width:1240px;margin:0 auto;position:relative;z-index:2}
-.page-head .crumbs{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,242,235,.78);margin-bottom:16px}
-.page-head .crumbs span{color:var(--gold-2)}
-.page-head h1{font-size:clamp(2rem,4.4vw,3.4rem);color:var(--stone);line-height:1.05;margin-bottom:12px}
-.page-head h1 em{color:var(--gold-2);font-style:italic}
-.page-head p{color:rgba(246,242,235,.88);max-width:620px;font-size:.95rem;line-height:1.8}
+
+/* HOME SECTORS & PRODUCTS */
 .home-sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.home-sector{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--plum-3);cursor:pointer;transition:.4s;box-shadow:var(--shadow-sm)}
+.home-sector{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--plum-3);cursor:pointer;transition:.4s;box-shadow:var(--shadow-sm);border-radius:2px}
 .home-sector:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 .home-sector img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68;transition:.7s}
 .home-sector:hover img{opacity:.88;transform:scale(1.08)}
@@ -485,9 +430,10 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 .home-sector .hs-ic{width:40px;height:40px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--plum-3);display:grid;place-items:center;font-size:.95rem;margin-bottom:10px}
 .home-sector h4{font-size:1.1rem;color:var(--stone);line-height:1.15;margin-bottom:4px}
 .home-sector .code{font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.16em;color:var(--gold-2);text-transform:uppercase}
+
 .home-products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.hp-card{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column}
-.hp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--line-gold)}
+.hp-card{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column;border-top:3px solid var(--gold)}
+.hp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--line-gold);border-top-color:var(--rose)}
 .hp-card .hp-img{aspect-ratio:4/3;overflow:hidden;background:var(--stone-2);position:relative}
 .hp-card .hp-img img{width:100%;height:100%;object-fit:cover;transition:.7s}
 .hp-card:hover .hp-img img{transform:scale(1.08)}
@@ -495,6 +441,8 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 .hp-card .hp-body{padding:16px 16px 18px}
 .hp-card h4{font-size:1.05rem;color:var(--plum-3);margin-bottom:5px}
 .hp-card p{font-size:.76rem;color:var(--muted);line-height:1.6}
+
+/* RESPONSIVE */
 @media(max-width:1100px){
   .cine-hero{height:auto;min-height:calc(100vh - 100px);max-height:none;padding:70px 0 90px}
   .cine-content{grid-template-columns:1fr;gap:30px;text-align:center;padding:0 30px}
@@ -508,7 +456,6 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   .we-grid{grid-template-columns:repeat(2,1fr)}
   .about-pillars{grid-template-columns:repeat(2,1fr)}
   .about-vm{grid-template-columns:1fr}
-  .about-grid{grid-template-columns:1fr;gap:40px}
   .sector-grid,.home-sectors{grid-template-columns:repeat(2,1fr)}
   .home-products{grid-template-columns:repeat(2,1fr)}
   .timeline{grid-template-columns:repeat(2,1fr)}
@@ -552,13 +499,11 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   .cine-meta{justify-content:center;gap:10px 16px;padding-top:16px;font-size:.5rem;letter-spacing:.1em}
   .cine-meta span{font-size:.5rem}
   .cine-play{width:62px;height:62px;font-size:1rem;top:38%}
-  .cine-play i{margin-left:2px}
   .cine-scroll{display:none}
   .cine-stamp{display:none}
   .video-status{left:12px;bottom:12px;font-size:.46rem;padding:6px 10px}
   .marquee{padding:12px 0}
   .marquee-item{font-size:.95rem;padding:0 18px;gap:12px}
-  .marquee-item .n{font-size:.5rem}
   .section,.work-editorial{padding:56px 16px}
   .section-head{grid-template-columns:1fr;gap:14px;margin-bottom:30px}
   .section-head h2{font-size:1.55rem}
@@ -569,135 +514,61 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   .who-visual::before{width:86%;height:90%}
   .who-photo-main{aspect-ratio:4/4.4;border-width:4px}
   .who-plaque{padding:12px 16px;min-width:120px;right:8px}
-  .who-plaque .num{font-size:1.5rem}
-  .who-plaque .lbl{font-size:.42rem}
   .who-copy h3{font-size:1.6rem;margin-bottom:14px}
   .who-copy p{font-size:.88rem;line-height:1.75}
   .who-ledger{margin:22px 0 24px}
   .ledger-row{grid-template-columns:30px 1fr auto;gap:8px;padding:10px 8px}
-  .ledger-row .lr-idx{font-size:.5rem}
-  .ledger-row .lr-k{font-size:.5rem;letter-spacing:.1em}
-  .ledger-row .lr-v{font-size:.95rem}
   .who-actions{gap:10px}
   .who-actions .btn{flex:1 1 auto;justify-content:center;padding:12px 16px;font-size:.58rem}
   .stats-strip{grid-template-columns:1fr 1fr}
   .stat{padding:22px 16px;border-right:none;border-bottom:1px dashed var(--line)}
   .stat:nth-child(odd){border-right:1px dashed var(--line)}
-  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px dashed var(--line)}
   .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
   .stat .v{font-size:1.9rem}
-  .stat .l{font-size:.5rem;letter-spacing:.12em}
-  .work-editorial::before{font-size:4.5rem;top:8px;right:14px;opacity:.6}
   .we-head{margin-bottom:30px;gap:16px}
   .we-head h2{font-size:1.55rem}
   .we-head .we-note{font-size:.8rem;max-width:100%;padding-left:12px}
   .we-grid{grid-template-columns:1fr;gap:14px}
   .we-card{padding:22px 18px 20px}
   .we-card .we-num{font-size:2.6rem}
-  .we-card .we-icon{width:34px;height:34px;font-size:.78rem}
-  .we-card h4{font-size:1.15rem}
-  .we-card p{font-size:.78rem}
-  .we-card .we-foot{font-size:.46rem;letter-spacing:.14em;margin-top:16px;padding-top:10px}
   .page-head{padding:60px 16px 44px}
   .page-head h1{font-size:1.55rem}
-  .page-head p{font-size:.84rem}
-  .page-head .crumbs{font-size:.52rem;letter-spacing:.14em;margin-bottom:10px}
   .about-intro-grid{gap:32px}
-  .about-copy h3{font-size:1.55rem}
-  .about-copy p{font-size:.88rem;line-height:1.75}
   .about-pillars{grid-template-columns:1fr;gap:14px;margin-top:32px}
-  .pillar{padding:22px 18px}
-  .pillar h4{font-size:1.1rem}
-  .pillar p{font-size:.8rem}
   .about-vm{gap:14px}
-  .vm-card{padding:24px 20px}
-  .vm-card h4{font-size:1.3rem}
-  .vm-card p{font-size:.82rem}
-  .facts-grid{grid-template-columns:1fr;gap:10px}
-  .fact{padding:14px 16px}
-  .fact .k{font-size:.5rem}
-  .fact .v{font-size:.88rem}
   .sector-grid,.services-grid,.import-grid{grid-template-columns:1fr;gap:16px}
   .home-sectors,.home-products{grid-template-columns:1fr;gap:16px}
-  .sector{padding:18px 16px}
-  .sector h3{font-size:1rem}
-  .sector p{font-size:.78rem}
   .service{flex-direction:column;gap:10px;padding:20px 18px}
   .service .num{font-size:2rem;min-width:0}
-  .service h3{font-size:1.05rem}
-  .service p{font-size:.8rem}
   .products-grid{grid-template-columns:1fr;gap:16px}
-  .prod-group .products-grid{grid-template-columns:1fr}
   .prod-group-head{padding:14px 18px;gap:12px;flex-direction:column;align-items:flex-start}
   .prod-group-head h3{font-size:1.15rem}
   .prod-group-head .pg-code{font-size:.5rem;letter-spacing:.14em}
-  .prod-group-head::after{font-size:1.8rem;right:14px}
-  .home-sector{aspect-ratio:4/3.4}
-  .home-sector h4{font-size:1rem}
   .timeline{grid-template-columns:1fr;gap:14px}
-  .tl-step{padding:20px 18px}
-  .tl-step .dot{width:38px;height:38px;font-size:1.05rem;margin-bottom:12px}
-  .tl-step h4{font-size:1.05rem}
-  .tl-step p{font-size:.78rem}
   .cta-band{padding:32px 18px;gap:22px}
   .cta-band h2{font-size:1.35rem}
   .cta-band p{font-size:.84rem;line-height:1.7}
   .cta-band .cta-actions{flex-direction:column;width:100%}
   .cta-band .cta-actions .btn{width:100%;justify-content:center}
-  .gallery-tabs{gap:6px;margin-bottom:22px}
-  .gallery-tabs button{padding:8px 12px;font-size:.5rem;letter-spacing:.1em}
   .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .contact-grid{gap:26px}
-  .contact-info{gap:10px}
   .ci-item{padding:16px 14px;gap:12px}
-  .ci-item .ic{width:38px;height:38px;font-size:.85rem}
-  .ci-item .k{font-size:.5rem}
-  .ci-item .v{font-size:.82rem;line-height:1.5}
+  .ci-item .v{font-size:.82rem}
   .contact-panel{padding:24px 18px}
-  .contact-panel h3{font-size:1.3rem}
-  .contact-panel .sub{font-size:.5rem;margin-bottom:20px}
-  .form-group{margin-bottom:16px}
-  .form-group label{font-size:.52rem;margin-bottom:6px}
-  .form-group input,.form-group textarea,.form-group select{font-size:.86rem;padding:10px 0}
-  .contact-panel button[type="submit"]{width:100%;justify-content:center;padding:14px 20px;font-size:.6rem}
   footer.site-foot{padding:44px 16px 20px}
-  .foot-grid{grid-template-columns:1fr;gap:24px;padding-bottom:26px}
-  .foot-brand img{height:44px}
-  .foot-brand .bn{font-size:1.15rem}
-  .foot-about{font-size:.78rem}
-  .foot-col h4{font-size:.52rem;margin-bottom:10px}
-  .foot-col a,.foot-col p{font-size:.78rem;padding:3px 0}
-  .foot-bottom{flex-direction:column;text-align:center;font-size:.46rem;letter-spacing:.1em;gap:6px}
-  .foot-bottom .ar{font-size:.68rem}
+  .foot-grid{grid-template-columns:1fr;gap:24px}
+  .foot-bottom{flex-direction:column;text-align:center;font-size:.46rem}
   .float-btns{right:12px;bottom:12px;gap:8px}
-  html[dir="rtl"] .float-btns{right:auto;left:12px}
   .fbtn{width:42px;height:42px;font-size:.92rem}
-  .mobile-drawer a{font-size:1.4rem;padding:8px 20px}
-  .mobile-drawer .close{top:16px;right:16px;width:40px;height:40px}
-  .toast{font-size:.58rem;padding:12px 20px}
 }
 @media(max-width:420px){
-  .cine-hero{min-height:calc(100vh - 80px);padding:60px 0 80px}
   .cine-left h1{font-size:2rem}
-  .cine-left .lede{font-size:.82rem}
-  .cine-actions{flex-direction:column;width:100%}
-  .cine-actions .btn{width:100%;justify-content:center}
-  .cine-meta{gap:8px 12px}
-  .cine-meta span{font-size:.46rem}
-  .cine-play{width:54px;height:54px;font-size:.9rem;top:36%}
-  .brand-text .bs{display:none}
-  .brand img{height:40px}
-  .brand-text .bn{font-size:.92rem}
   .section-head h2{font-size:1.35rem}
   .we-head h2{font-size:1.35rem}
   .who-copy h3{font-size:1.35rem}
-  .who-plaque{padding:10px 14px;min-width:100px}
-  .who-plaque .num{font-size:1.3rem}
-  .ledger-row .lr-v{font-size:.85rem}
-  .stat .v{font-size:1.6rem}
   .gallery-grid{grid-template-columns:1fr}
-  .vm-card{padding:20px 16px}
-  .vm-card h4{font-size:1.15rem}
+  .brand img{height:40px}
+  .brand-text .bn{font-size:.92rem}
 }
 </style>
 </head>
@@ -705,14 +576,14 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- TOP BAR -->
+<!-- TOP BAR — no CR, no dates -->
 <div class="topbar">
   <div class="tb-left">
-    <span><span class="dot"></span> <span data-i18n="top.cr">CR No. 1638131 · Active</span></span>
+    <span><span class="dot"></span> <span data-i18n="top.cr">Licensed Omani Company · Muscat</span></span>
     <span data-i18n="top.loc">Alhamrya · Muscat · Sultanate of Oman</span>
   </div>
   <div class="tb-right">
-    <a href="tel:+96893941999"><i class="fas fa-phone" style="margin-right:6px"></i>+968 9394 1999</a>
+    <a href="tel:+96893941999"><i class="fas fa-phone" style="margin-right:6px"></i>+968 9282 9734</a>
     <a href="mailto:allbbaaamahmd@gmail.com"><i class="fas fa-envelope" style="margin-right:6px"></i>allbbaaamahmd@gmail.com</a>
   </div>
 </div>
@@ -787,10 +658,10 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
           <a onclick="go('contact')" class="btn btn-outline-light" data-i18n="hero.cta2">Contact Us</a>
         </div>
         <div class="cine-meta">
-          <span><i class="fas fa-certificate"></i> <span data-i18n="hero.t1">CR <b>1638131</b></span></span>
-          <span><i class="fas fa-check-circle"></i> <span data-i18n="hero.t2"><b>Active</b> · Valid to 2030</span></span>
+          <span><i class="fas fa-certificate"></i> <span data-i18n="hero.t1"><b>Licensed</b> · Oman</span></span>
+          <span><i class="fas fa-check-circle"></i> <span data-i18n="hero.t2"><b>Trusted</b> · Quality</span></span>
           <span><i class="fas fa-map-marker-alt"></i> <span data-i18n="hero.t3"><b>Muscat</b>, Oman</span></span>
-          <span><i class="fas fa-coins"></i> <span data-i18n="hero.t4">Capital <b>OMR 5,000</b></span></span>
+          <span><i class="fas fa-layer-group"></i> <span data-i18n="hero.t4"><b>8</b> Licensed Sectors</span></span>
         </div>
       </div>
     </div>
@@ -818,19 +689,19 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
             <img src="images/who-we-are.png" alt="Rukn Al-Ataa — Construction in Oman">
           </div>
           <div class="who-plaque">
-            <div class="num">2025</div>
+            <div class="num">Oman</div>
             <div class="lbl" data-i18n="ed.badge">Established in Muscat</div>
           </div>
         </div>
         <div class="who-copy">
           <div class="eyebrow-row"><span class="bar"></span><span data-i18n="ed.label">WHO WE ARE</span></div>
           <h3 data-i18n="ed.title">Built in Oman. <em>Trusted across sectors.</em></h3>
-          <p data-i18n="ed.p1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.</p>
-          <p data-i18n="ed.p2">Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth.</p>
+          <p data-i18n="ed.p1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.</p>
+          <p data-i18n="ed.p2">Built on a foundation of quality, reliability, and sustainable growth, we deliver construction, trade, recycling, logistics, and industrial services across Oman.</p>
           <div class="who-ledger">
             <div class="ledger-row"><span class="lr-idx">01</span><span class="lr-k" data-i18n="f.legal">Legal Form</span><span class="lr-v" data-i18n="f.legalV">Limited Liability Company</span></div>
-            <div class="ledger-row"><span class="lr-idx">02</span><span class="lr-k" data-i18n="f.status">Status</span><span class="lr-v" data-i18n="f.statusV">Active · Valid to 2030</span></div>
-            <div class="ledger-row"><span class="lr-idx">03</span><span class="lr-k" data-i18n="f.cap">Capital</span><span class="lr-v">OMR 5,000</span></div>
+            <div class="ledger-row"><span class="lr-idx">02</span><span class="lr-k" data-i18n="f.status">Status</span><span class="lr-v" data-i18n="f.statusV">Active · Licensed</span></div>
+            <div class="ledger-row"><span class="lr-idx">03</span><span class="lr-k" data-i18n="f.sectors">Sectors</span><span class="lr-v">8 Licensed</span></div>
             <div class="ledger-row"><span class="lr-idx">04</span><span class="lr-k" data-i18n="f.hq">Headquarter</span><span class="lr-v" data-i18n="f.hqV">Alhamrya, Muscat</span></div>
           </div>
           <div class="who-actions">
@@ -849,7 +720,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
         <div class="stat"><div class="v"><em>8</em></div><div class="l" data-i18n="stat.1">Licensed Sectors</div></div>
         <div class="stat"><div class="v"><em>4</em></div><div class="l" data-i18n="stat.2">Detailed Activities</div></div>
         <div class="stat"><div class="v"><em>2</em></div><div class="l" data-i18n="stat.3">Import Categories</div></div>
-        <div class="stat"><div class="v"><em>2030</em></div><div class="l" data-i18n="stat.4">CR Valid Until</div></div>
+        <div class="stat"><div class="v"><em>100%</em></div><div class="l" data-i18n="stat.4">Omani Owned</div></div>
       </div>
     </div>
   </section>
@@ -879,7 +750,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
           <div class="label" data-i18n="sec.products.label">Featured Products</div>
           <h2 data-i18n="sec.products.title">What we <em>supply.</em></h2>
         </div>
-        <p class="desc" data-i18n="sec.products.desc">Organized by our four licensed commercial activities — each product line is part of our approved CR scope.</p>
+        <p class="desc" data-i18n="sec.products.desc">Organized by our four core commercial activities — each product line falls within our approved business scope.</p>
       </div>
       <div class="products-grid" id="homeProducts"></div>
       <div style="text-align:center;margin-top:36px">
@@ -922,7 +793,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   </section>
 </div>
 
-<!-- PAGE: ABOUT -->
+<!-- PAGE: ABOUT — colorful -->
 <div class="page" id="page-about">
   <div class="page-head">
     <div class="page-head-inner">
@@ -939,8 +810,8 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
             <div class="label">Our Story</div>
             <h3 data-i18n="about.storyH">Who we are</h3>
           </div>
-          <p data-i18n="about.storyP1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.</p>
-          <p data-i18n="about.storyP2">Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth. Our team is committed to supporting Oman's economic development through responsible trading and investment.</p>
+          <p data-i18n="about.storyP1"><strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.</p>
+          <p data-i18n="about.storyP2">Built on a foundation of quality, reliability, and sustainable growth, our team is committed to supporting Oman's economic development through responsible trading and investment.</p>
           <p data-i18n="about.storyP3">Our name — <strong>Rukn Al-Ataa</strong> — means "pillar of giving", reflecting our commitment to delivering value to clients, partners, and the community.</p>
         </div>
         <div class="about-vm">
@@ -963,18 +834,14 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <div class="section-head center">
         <div>
           <div class="label" data-i18n="facts.label">Company Profile</div>
-          <h2 data-i18n="facts.title">Registered &amp; <em>active.</em></h2>
+          <h2 data-i18n="facts.title">Professional &amp; <em>trusted.</em></h2>
         </div>
       </div>
-      <div class="facts-grid" style="max-width:900px;margin:0 auto">
-        <div class="fact"><div class="k" data-i18n="f.legal">Legal Form</div><div class="v" data-i18n="f.legalV">Limited Liability Company</div></div>
-        <div class="fact"><div class="k" data-i18n="f.status">Status</div><div class="v" data-i18n="f.statusV2">Active</div></div>
-        <div class="fact"><div class="k" data-i18n="f.est">Established</div><div class="v">31 / 12 / 2025</div></div>
-        <div class="fact"><div class="k" data-i18n="f.reg">Registered</div><div class="v">01 / 01 / 2026</div></div>
-        <div class="fact"><div class="k" data-i18n="f.cap">Capital</div><div class="v">OMR 5,000</div></div>
-        <div class="fact"><div class="k" data-i18n="f.hq">Headquarter</div><div class="v" data-i18n="f.hqV">Alhamrya, Muscat</div></div>
-        <div class="fact"><div class="k" data-i18n="f.sectors">Licensed Sectors</div><div class="v">8</div></div>
-        <div class="fact"><div class="k" data-i18n="f.foreign">Foreign Investment</div><div class="v" data-i18n="f.foreignV">No (0%)</div></div>
+      <div class="about-pillars" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="pillar"><div class="p-ico"><i class="fas fa-building"></i></div><h4 data-i18n="f.legal">Legal Form</h4><p data-i18n="f.legalV">Limited Liability Company</p></div>
+        <div class="pillar"><div class="p-ico"><i class="fas fa-check-circle"></i></div><h4 data-i18n="f.status">Status</h4><p data-i18n="f.statusV">Active · Licensed</p></div>
+        <div class="pillar"><div class="p-ico"><i class="fas fa-map-marker-alt"></i></div><h4 data-i18n="f.hq">Headquarter</h4><p data-i18n="f.hqV">Alhamrya, Muscat</p></div>
+        <div class="pillar"><div class="p-ico"><i class="fas fa-layer-group"></i></div><h4 data-i18n="f.sectors">Licensed Sectors</h4><p>8</p></div>
       </div>
     </div>
   </section>
@@ -1013,7 +880,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     <div class="page-head-inner">
       <div class="crumbs"><span data-i18n="crumb.home">Home</span> / <span data-i18n="crumb.services">Services</span></div>
       <h1 data-i18n="services.h1">What we <em>deliver.</em></h1>
-      <p data-i18n="services.p">Detailed commercial activities licensed under our CR — plus the sector-level services we offer across our approved scope.</p>
+      <p data-i18n="services.p">Detailed commercial activities licensed under our registration — plus the sector-level services we offer across our approved scope.</p>
     </div>
   </div>
 
@@ -1022,7 +889,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <div class="section-head center">
         <div>
           <div class="label" data-i18n="services.actLabel">Detailed Activities</div>
-          <h2 data-i18n="services.actTitle">Four CR-licensed <em>activities.</em></h2>
+          <h2 data-i18n="services.actTitle">Four core <em>activities.</em></h2>
         </div>
       </div>
       <div class="services-grid" id="servicesPageGrid"></div>
@@ -1066,7 +933,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
     <div class="page-head-inner">
       <div class="crumbs"><span data-i18n="crumb.home">Home</span> / <span data-i18n="crumb.products">Products</span></div>
       <h1 data-i18n="products.h1">Our <em>products.</em></h1>
-      <p data-i18n="products.p">Organized by our four licensed commercial activities — each product line falls within our approved CR scope.</p>
+      <p data-i18n="products.p">Organized by our four core commercial activities — each product line falls within our approved business scope.</p>
     </div>
   </div>
   <section class="section">
@@ -1112,7 +979,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <div class="timeline">
         <div class="tl-step"><div class="dot">01</div><h4 data-i18n="imp.1h">Requirement</h4><p data-i18n="imp.1p">You specify the scrap or recyclable material needed.</p></div>
         <div class="tl-step"><div class="dot">02</div><h4 data-i18n="imp.2h">Sourcing</h4><p data-i18n="imp.2p">We identify reliable international suppliers.</p></div>
-        <div class="tl-step"><div class="dot">03</div><h4 data-i18n="imp.3h">Compliance</h4><p data-i18n="imp.3p">All imports meet Omani regulations and our CR scope.</p></div>
+        <div class="tl-step"><div class="dot">03</div><h4 data-i18n="imp.3h">Compliance</h4><p data-i18n="imp.3p">All imports meet Omani regulations and our approved scope.</p></div>
         <div class="tl-step"><div class="dot">04</div><h4 data-i18n="imp.4h">Delivery</h4><p data-i18n="imp.4p">Logistics handled end-to-end to your site in Oman.</p></div>
       </div>
     </div>
@@ -1157,10 +1024,10 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
       <div class="contact-grid">
         <div class="contact-info">
           <div class="ci-item"><div class="ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="k" data-i18n="con.address">Address</div><div class="v" data-i18n="con.addressV">Alhamrya, Muscat, Muscat Governorate, Sultanate of Oman<br>P.O. Box 211, Postal Code 211</div></div></div>
-          <div class="ci-item"><div class="ic"><i class="fas fa-phone"></i></div><div><div class="k" data-i18n="con.phone">Phone</div><div class="v"><a href="tel:+96893941999">+968 9394 1999</a></div></div></div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-phone"></i></div><div><div class="k" data-i18n="con.phone">Phone</div><div class="v"><a href="tel:+96893941999">+968 9282 9734</a></div></div></div>
           <div class="ci-item"><div class="ic"><i class="fas fa-envelope"></i></div><div><div class="k" data-i18n="con.email">Email</div><div class="v"><a href="mailto:allbbaaamahmd@gmail.com">allbbaaamahmd@gmail.com</a></div></div></div>
-          <div class="ci-item"><div class="ic"><i class="fas fa-file-contract"></i></div><div><div class="k" data-i18n="con.cr">Commercial Registration</div><div class="v" data-i18n="con.crV">CR No. 1638131 · Active · Valid to 31/12/2030</div></div></div>
           <div class="ci-item"><div class="ic"><i class="fas fa-certificate"></i></div><div><div class="k" data-i18n="con.legal">Legal Form</div><div class="v" data-i18n="con.legalV">Limited Liability Company</div></div></div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-map-pin"></i></div><div><div class="k" data-i18n="con.hq">Headquarter</div><div class="v" data-i18n="con.hqV">Alhamrya, Muscat Governorate</div></div></div>
         </div>
         <div class="contact-panel">
           <h3 data-i18n="form.h">Send a message</h3>
@@ -1188,7 +1055,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   </section>
 </div>
 
-<!-- FOOTER -->
+<!-- FOOTER — no CR numbers/dates -->
 <footer class="site-foot">
   <div class="foot-inner">
     <div class="foot-grid">
@@ -1200,14 +1067,14 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
             <div class="bs" data-i18n="brand.bs">Trading &amp; Investment Co. LLC</div>
           </div>
         </div>
-        <p class="foot-about" data-i18n="foot.about">Building, recycling, and trading excellence from the heart of Muscat, Oman. Licensed across eight sectors under CR 1638131.</p>
+        <p class="foot-about" data-i18n="foot.about">Building, recycling, and trading excellence from the heart of Muscat, Oman. Serving the Sultanate with quality and trust.</p>
       </div>
       <div class="foot-col"><h4 data-i18n="foot.company">Company</h4><a onclick="go('about')" data-i18n="nav.about">About Us</a><a onclick="go('gallery')" data-i18n="nav.gallery">Gallery</a><a onclick="go('contact')" data-i18n="nav.contact">Contact</a></div>
       <div class="foot-col"><h4 data-i18n="foot.services">Services</h4><a onclick="go('sectors')" data-i18n="nav.sectors">Sectors</a><a onclick="go('services')" data-i18n="nav.services">Core Services</a><a onclick="go('products')" data-i18n="nav.products">Products</a><a onclick="go('import')" data-i18n="nav.import">Import</a></div>
-      <div class="foot-col"><h4 data-i18n="foot.legal">Legal</h4><p data-i18n="foot.cr">CR No. 1638131</p><p data-i18n="foot.status">Status: Active</p><p data-i18n="foot.loc">Muscat, Oman</p><p data-i18n="foot.cap">Capital: OMR 5,000</p><p data-i18n="foot.sectors">8 Licensed Sectors</p></div>
+      <div class="foot-col"><h4 data-i18n="foot.legal">About the Company</h4><p data-i18n="foot.status">Status: Active</p><p data-i18n="foot.loc">Muscat, Oman</p><p data-i18n="foot.sectors">8 Licensed Sectors</p><p data-i18n="foot.own">Omani Owned</p></div>
     </div>
     <div class="foot-bottom">
-      <span data-i18n="foot.copy">© 2026 Rukn Al-Ataa Trading &amp; Investment Co. LLC. All rights reserved.</span>
+      <span data-i18n="foot.copy">© Rukn Al-Ataa Trading &amp; Investment Co. LLC. All rights reserved.</span>
       <span class="ar">شركة ركن العطاء للتجارة والاستثمار ش م م</span>
     </div>
   </div>
@@ -1221,11 +1088,11 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
 
 <script>
 /* ============================================================
-   TRANSLATIONS
+   TRANSLATIONS — no CR, no dates
    ============================================================ */
 const I18N = {
   en: {
-    'top.cr':'CR No. 1638131 · Active','top.loc':'Alhamrya · Muscat · Sultanate of Oman',
+    'top.cr':'Licensed Omani Company · Muscat','top.loc':'Alhamrya · Muscat · Sultanate of Oman',
     'brand.bn':'RUKN <em>AL-ATAA</em>','brand.bs':'Trading &amp; Investment Co. LLC',
     'nav.home':'Home','nav.about':'About','nav.sectors':'Sectors','nav.services':'Services',
     'nav.products':'Products','nav.import':'Import','nav.gallery':'Gallery','nav.contact':'Contact','nav.cta':'Get in Touch',
@@ -1234,22 +1101,21 @@ const I18N = {
     'hero.ar':'شركة ركن العطاء للتجارة والاستثمار ش م م',
     'hero.p':'A limited liability company headquartered in <strong>Alhamrya, Muscat</strong> — delivering <strong>construction, building materials, recycling, logistics</strong> and industrial services across the Sultanate of Oman.',
     'hero.cta1':'View Products <i class="fas fa-arrow-right"></i>','hero.cta2':'Contact Us',
-    'hero.t1':'CR <b>1638131</b>','hero.t2':'<b>Active</b> · Valid to 2030','hero.t3':'<b>Muscat</b>, Oman','hero.t4':'Capital <b>OMR 5,000</b>',
+    'hero.t1':'<b>Licensed</b> · Oman','hero.t2':'<b>Trusted</b> · Quality','hero.t3':'<b>Muscat</b>, Oman','hero.t4':'<b>8</b> Licensed Sectors',
     'scroll':'Scroll',
     'ed.badge':'Established in Muscat','ed.label':'WHO WE ARE','ed.title':'Built in Oman. <em>Trusted across sectors.</em>',
-    'ed.p1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.',
-    'ed.p2':'Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth.',
+    'ed.p1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors.',
+    'ed.p2':'Built on a foundation of quality, reliability, and sustainable growth, we deliver construction, trade, recycling, logistics, and industrial services across Oman.',
     'ed.cta':'Read More <i class="fas fa-arrow-right"></i>',
     'we.note':'Simple, transparent, and compliant at every step — from first contact to final handover.',
-    'f.legal':'Legal Form','f.legalV':'Limited Liability Company','f.status':'Status','f.statusV':'Active · Valid to 2030','f.statusV2':'Active',
-    'f.cap':'Capital','f.est':'Established','f.reg':'Registered','f.hq':'Headquarter','f.hqV':'Alhamrya, Muscat',
-    'f.sectors':'Licensed Sectors','f.foreign':'Foreign Investment','f.foreignV':'No (0%)',
-    'stat.1':'Licensed Sectors','stat.2':'Detailed Activities','stat.3':'Import Categories','stat.4':'CR Valid Until',
+    'f.legal':'Legal Form','f.legalV':'Limited Liability Company','f.status':'Status','f.statusV':'Active · Licensed','f.statusV2':'Active',
+    'f.sectors':'Licensed Sectors','f.hq':'Headquarter','f.hqV':'Alhamrya, Muscat',
+    'stat.1':'Licensed Sectors','stat.2':'Detailed Activities','stat.3':'Import Categories','stat.4':'Omani Owned',
     'sec.sectors.label':'Our Licensed Sectors','sec.sectors.title':'Eight sectors.<br><em>One trusted partner.</em>',
     'sec.sectors.desc':'Approved under our commercial registration, our diversified portfolio spans construction, trade, recycling, logistics and industrial services.',
     'sec.sectors.cta':'View All Sectors <i class="fas fa-arrow-right"></i>',
     'sec.products.label':'Featured Products','sec.products.title':'What we <em>supply.</em>',
-    'sec.products.desc':'Organized by our four licensed commercial activities — each product line is part of our approved CR scope.',
+    'sec.products.desc':'Organized by our four core commercial activities — each product line falls within our approved business scope.',
     'sec.products.cta':'View All Products <i class="fas fa-arrow-right"></i>',
     'sec.process.label':'HOW WE WORK','sec.process.title':'From enquiry to <em>delivery.</em>',
     'proc.1h':'Enquiry','proc.1p':'Share your requirements via phone, email, or our contact form.',
@@ -1262,50 +1128,51 @@ const I18N = {
     'about.h1':'Built in Oman. <em>Trusted across sectors.</em>',
     'about.p':'A limited liability company headquartered in Alhamrya, Muscat — serving the Sultanate across eight licensed sectors.',
     'about.storyH':'Who we are',
-    'about.storyP1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman under CR 1638131. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.',
-    'about.storyP2':'Established on <strong>31/12/2025</strong> and officially registered on <strong>01/01/2026</strong>, we are built on a foundation of quality, reliability, and sustainable growth. Our team is committed to supporting Oman\'s economic development through responsible trading and investment.',
+    'about.storyP1':'<strong>Rukn Al-Ataa Trading &amp; Investment Co. LLC</strong> is a limited liability company registered in the Sultanate of Oman. Headquartered in Alhamrya, Muscat Governorate, we operate across eight licensed sectors — combining construction, building-materials trading, recycling, waste management, logistics, and vehicle services.',
+    'about.storyP2':'Built on a foundation of quality, reliability, and sustainable growth, our team is committed to supporting Oman\'s economic development through responsible trading and investment.',
     'about.storyP3':'Our name — <strong>Rukn Al-Ataa</strong> — means "pillar of giving", reflecting our commitment to delivering value to clients, partners, and the community.',
     'vm.visionH':'Our Vision','vm.visionP':'To be a trusted Omani partner for construction, recycling, and industrial supply — delivering quality and value across the Sultanate.',
     'vm.missionH':'Our Mission','vm.missionP':'To serve our clients with compliant, transparent, and reliable services — supported by a diversified portfolio and a commitment to Oman\'s sustainable growth.',
     'about.pillar5H':'Circular Economy','about.pillar5P':'Supporting Oman\'s recycling and waste-management goals through responsible trading and import.',
     'about.pillar6H':'Community','about.pillar6P':'Committed to delivering value to clients, partners, and the wider Omani community.',
-    'facts.label':'Company Profile','facts.title':'Registered &amp; <em>active.</em>',
+    'facts.label':'Company Profile','facts.title':'Professional &amp; <em>trusted.</em>',
     'val.1h':'Quality First','val.1p':'We deliver work and products that meet Omani standards — inspected at every step before handover.',
     'val.2h':'Honest Pricing','val.2p':'Transparent quotes with no hidden charges. What we agree is what you pay.',
     'val.3h':'Compliance','val.3p':'Fully licensed and registered — every activity is conducted under Oman\'s regulations.',
     'val.4h':'On-Time Delivery','val.4p':'We respect deadlines and keep you informed at every stage of the project.',
     'sectors.h1':'Eight licensed <em>sectors.</em>','sectors.p':'Approved under our commercial registration — a diversified portfolio serving Oman\'s economy.',
     'sectors.ctaH':'Need a sector-specific <em>quote?</em>','sectors.ctaP':'Tell us which sector you\'re interested in and we\'ll send a tailored proposal.','sectors.ctaB':'Contact Us <i class="fas fa-arrow-right"></i>',
-    'services.h1':'What we <em>deliver.</em>','services.p':'Detailed commercial activities licensed under our CR — plus the sector-level services we offer across our approved scope.',
-    'services.actLabel':'Detailed Activities','services.actTitle':'Four CR-licensed <em>activities.</em>',
+    'services.h1':'What we <em>deliver.</em>','services.p':'Detailed commercial activities licensed under our registration — plus the sector-level services we offer across our approved scope.',
+    'services.actLabel':'Detailed Activities','services.actTitle':'Four core <em>activities.</em>',
     'services.sectorLabel':'Sector Services','services.sectorTitle':'Additional <em>sector services.</em>',
     'services.sectorDesc':'Services offered under our other licensed sectors — supporting logistics, housewares, waste collection, and vehicle repair.',
-    'products.h1':'Our <em>products.</em>','products.p':'Organized by our four licensed commercial activities — each product line falls within our approved CR scope.',
+    'products.h1':'Our <em>products.</em>','products.p':'Organized by our four core commercial activities — each product line falls within our approved business scope.',
     'products.ctaH':'Looking for a specific <em>product?</em>','products.ctaP':'Send us your requirement and we\'ll source it for you — with transparent pricing and reliable delivery.','products.ctaB':'Request a Quote <i class="fas fa-arrow-right"></i>',
     'import.h1':'Authorized <em>imports.</em>','import.p':'Products approved for import under our commercial registration, supporting Oman\'s circular economy.',
     'import.procLabel':'Import Process','import.procTitle':'How we <em>import.</em>',
     'imp.1h':'Requirement','imp.1p':'You specify the scrap or recyclable material needed.',
     'imp.2h':'Sourcing','imp.2p':'We identify reliable international suppliers.',
-    'imp.3h':'Compliance','imp.3p':'All imports meet Omani regulations and our CR scope.',
+    'imp.3h':'Compliance','imp.3p':'All imports meet Omani regulations and our approved scope.',
     'imp.4h':'Delivery','imp.4p':'Logistics handled end-to-end to your site in Oman.',
     'gal.h1':'Our work in <em>pictures.</em>','gal.p':'A look at the sectors, projects, and materials we work with.',
     'gal.all':'All','gal.construction':'Construction','gal.materials':'Materials','gal.recycling':'Recycling','gal.logistics':'Logistics','gal.housewares':'Housewares',
     'contact.h1':'We\'d be glad to <em>hear from you.</em>','contact.p':'Reach out for quotes, partnerships, or general enquiries.',
     'con.address':'Address','con.addressV':'Alhamrya, Muscat, Muscat Governorate, Sultanate of Oman<br>P.O. Box 211, Postal Code 211',
-    'con.phone':'Phone','con.email':'Email','con.cr':'Commercial Registration','con.crV':'CR No. 1638131 · Active · Valid to 31/12/2030',
+    'con.phone':'Phone','con.email':'Email',
     'con.legal':'Legal Form','con.legalV':'Limited Liability Company',
+    'con.hq':'Headquarter','con.hqV':'Alhamrya, Muscat Governorate',
     'form.h':'Send a message','form.sub':'We usually respond within one business day',
     'form.name':'Full Name','form.namePh':'Your name','form.email':'Email','form.emailPh':'you@company.com',
     'form.subject':'Subject','form.s1':'General Enquiry','form.s2':'Construction & Contracting','form.s3':'Building Materials',
     'form.s4':'Recycling & Waste','form.s5':'Logistics & Warehousing','form.s6':'Import / Export','form.s7':'Partnership',
     'form.msg':'Message','form.msgPh':'Tell us about your requirement...','form.send':'Send Message',
-    'foot.about':'Building, recycling, and trading excellence from the heart of Muscat, Oman. Licensed across eight sectors under CR 1638131.',
-    'foot.company':'Company','foot.services':'Services','foot.legal':'Legal',
-    'foot.cr':'CR No. 1638131','foot.status':'Status: Active','foot.loc':'Muscat, Oman','foot.cap':'Capital: OMR 5,000','foot.sectors':'8 Licensed Sectors',
-    'foot.copy':'© 2026 Rukn Al-Ataa Trading &amp; Investment Co. LLC. All rights reserved.'
+    'foot.about':'Building, recycling, and trading excellence from the heart of Muscat, Oman. Serving the Sultanate with quality and trust.',
+    'foot.company':'Company','foot.services':'Services','foot.legal':'About the Company',
+    'foot.status':'Status: Active','foot.loc':'Muscat, Oman','foot.sectors':'8 Licensed Sectors','foot.own':'Omani Owned',
+    'foot.copy':'© Rukn Al-Ataa Trading &amp; Investment Co. LLC. All rights reserved.'
   },
   ar: {
-    'top.cr':'س.ت ١٦٣٨١٣١ · نشط','top.loc':'الحمرية · مسقط · سلطنة عمان',
+    'top.cr':'شركة عُمانية مرخصة · مسقط','top.loc':'الحمرية · مسقط · سلطنة عمان',
     'brand.bn':'ركن <em>العطاء</em>','brand.bs':'للتجارة والاستثمار ش.م.م',
     'nav.home':'الرئيسية','nav.about':'من نحن','nav.sectors':'القطاعات','nav.services':'الخدمات',
     'nav.products':'المنتجات','nav.import':'الاستيراد','nav.gallery':'معرض الصور','nav.contact':'اتصل بنا','nav.cta':'تواصل معنا',
@@ -1314,22 +1181,21 @@ const I18N = {
     'hero.ar':'شركة ركن العطاء للتجارة والاستثمار ش م م',
     'hero.p':'شركة ذات مسؤولية محدودة يقع مقرها في <strong>الحمرية، مسقط</strong> — نقدم <strong>البناء، مواد البناء، إعادة التدوير، الخدمات اللوجستية</strong> والخدمات الصناعية في جميع أنحاء سلطنة عمان.',
     'hero.cta1':'عرض المنتجات <i class="fas fa-arrow-left"></i>','hero.cta2':'اتصل بنا',
-    'hero.t1':'س.ت <b>١٦٣٨١٣١</b>','hero.t2':'<b>نشط</b> · صالح حتى ٢٠٣٠','hero.t3':'<b>مسقط</b>، عمان','hero.t4':'رأس المال <b>٥٬٠٠٠ ر.ع</b>',
+    'hero.t1':'<b>مرخصة</b> · عُمان','hero.t2':'<b>موثوقة</b> · جودة','hero.t3':'<b>مسقط</b>، عمان','hero.t4':'<b>٨</b> قطاعات مرخصة',
     'scroll':'مرر للأسفل',
     'ed.badge':'تأسست في مسقط','ed.label':'من نحن','ed.title':'بُنيت في عُمان. <em>موثوقة في كل القطاعات.</em>',
-    'ed.p1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان تحت السجل التجاري ١٦٣٨١٣١. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة.',
-    'ed.p2':'تأسست في <strong>٣١/١٢/٢٠٢٥</strong> وسُجلت رسمياً في <strong>٠١/٠١/٢٠٢٦</strong>، ونحن نبني على أساس الجودة والموثوقية والنمو المستدام.',
+    'ed.p1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة.',
+    'ed.p2':'بنيت على أساس الجودة والموثوقية والنمو المستدام، ونقدم البناء والتجارة وإعادة التدوير والخدمات اللوجستية والصناعية في جميع أنحاء عُمان.',
     'ed.cta':'اقرأ المزيد <i class="fas fa-arrow-left"></i>',
     'we.note':'بسيط وشفاف وملتزم في كل خطوة — من أول تواصل حتى التسليم النهائي.',
-    'f.legal':'الشكل القانوني','f.legalV':'شركة ذات مسؤولية محدودة','f.status':'الحالة','f.statusV':'نشط · صالح حتى ٢٠٣٠','f.statusV2':'نشط',
-    'f.cap':'رأس المال','f.est':'تاريخ التأسيس','f.reg':'تاريخ التسجيل','f.hq':'المقر الرئيسي','f.hqV':'الحمرية، مسقط',
-    'f.sectors':'القطاعات المرخصة','f.foreign':'الاستثمار الأجنبي','f.foreignV':'لا (٠٪)',
-    'stat.1':'قطاعات مرخصة','stat.2':'أنشطة مفصلة','stat.3':'فئات الاستيراد','stat.4':'السجل صالح حتى',
+    'f.legal':'الشكل القانوني','f.legalV':'شركة ذات مسؤولية محدودة','f.status':'الحالة','f.statusV':'نشط · مرخص','f.statusV2':'نشط',
+    'f.sectors':'القطاعات المرخصة','f.hq':'المقر الرئيسي','f.hqV':'الحمرية، مسقط',
+    'stat.1':'قطاعات مرخصة','stat.2':'أنشطة مفصلة','stat.3':'فئات الاستيراد','stat.4':'ملكية عُمانية',
     'sec.sectors.label':'قطاعاتنا المرخصة','sec.sectors.title':'ثمانية قطاعات.<br><em>شريك واحد موثوق.</em>',
     'sec.sectors.desc':'معتمدة بموجب سجلنا التجاري، محفظتنا المتنوعة تشمل البناء والتجارة وإعادة التدوير والخدمات اللوجستية والصناعية.',
     'sec.sectors.cta':'عرض جميع القطاعات <i class="fas fa-arrow-left"></i>',
     'sec.products.label':'منتجات مميزة','sec.products.title':'ما <em>نورده.</em>',
-    'sec.products.desc':'منظمة حسب أنشطتنا التجارية المرخصة الأربعة — كل خط منتجات يقع ضمن نطاق السجل التجاري المعتمد.',
+    'sec.products.desc':'منظمة حسب أنشطتنا التجارية الأساسية الأربعة — كل خط منتجات يقع ضمن نطاق أعمالنا المعتمد.',
     'sec.products.cta':'عرض جميع المنتجات <i class="fas fa-arrow-left"></i>',
     'sec.process.label':'كيف نعمل','sec.process.title':'من الاستفسار إلى <em>التسليم.</em>',
     'proc.1h':'الاستفسار','proc.1p':'شاركنا متطلباتك عبر الهاتف أو البريد أو نموذج التواصل.',
@@ -1342,159 +1208,160 @@ const I18N = {
     'about.h1':'بُنيت في عُمان. <em>موثوقة في كل القطاعات.</em>',
     'about.p':'شركة ذات مسؤولية محدودة يقع مقرها في الحمرية، مسقط — تخدم السلطنة عبر ثمانية قطاعات مرخصة.',
     'about.storyH':'من نحن',
-    'about.storyP1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان تحت السجل التجاري ١٦٣٨١٣١. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة — تجمع بين البناء وتجارة مواد البناء وإعادة التدوير وإدارة النفايات والخدمات اللوجستية وخدمات المركبات.',
-    'about.storyP2':'تأسست في <strong>٣١/١٢/٢٠٢٥</strong> وسُجلت رسمياً في <strong>٠١/٠١/٢٠٢٦</strong>، ونحن نبني على أساس الجودة والموثوقية والنمو المستدام. فريقنا ملتزم بدعم التنمية الاقتصادية في عُمان من خلال التجارة والاستثمار المسؤول.',
+    'about.storyP1':'<strong>شركة ركن العطاء للتجارة والاستثمار ش.م.م</strong> شركة ذات مسؤولية محدودة مسجلة في سلطنة عمان. يقع مقرها الرئيسي في الحمرية، محافظة مسقط، وتعمل في ثمانية قطاعات مرخصة — تجمع بين البناء وتجارة مواد البناء وإعادة التدوير وإدارة النفايات والخدمات اللوجستية وخدمات المركبات.',
+    'about.storyP2':'بنيت على أساس الجودة والموثوقية والنمو المستدام، وفريقنا ملتزم بدعم التنمية الاقتصادية في عُمان من خلال التجارة والاستثمار المسؤول.',
     'about.storyP3':'اسمنا — <strong>ركن العطاء</strong> — يعني "ركيزة العطاء"، مما يعكس التزامنا بتقديم القيمة للعملاء والشركاء والمجتمع.',
     'vm.visionH':'رؤيتنا','vm.visionP':'أن نكون شريكاً عُمانياً موثوقاً للبناء وإعادة التدوير والتوريد الصناعي — بتقديم الجودة والقيمة في جميع أنحاء السلطنة.',
     'vm.missionH':'رسالتنا','vm.missionP':'خدمة عملائنا بخدمات ملتزمة وشفافة وموثوقة — مدعومة بمحفظة متنوعة والتزامنا بالنمو المستدام في عُمان.',
     'about.pillar5H':'الاقتصاد الدائري','about.pillar5P':'دعم أهداف إعادة التدوير وإدارة النفايات في عُمان من خلال التجارة والاستيراد المسؤول.',
     'about.pillar6H':'المجتمع','about.pillar6P':'ملتزمون بتقديم القيمة للعملاء والشركاء والمجتمع العُماني الأوسع.',
-    'facts.label':'ملف الشركة','facts.title':'مسجلة &amp; <em>نشطة.</em>',
+    'facts.label':'ملف الشركة','facts.title':'احترافية &amp; <em>موثوقة.</em>',
     'val.1h':'الجودة أولاً','val.1p':'نقدم أعمالاً ومنتجات تفي بالمعايير العُمانية — تُفحص في كل خطوة قبل التسليم.',
     'val.2h':'تسعير صادق','val.2p':'عروض أسعار شفافة بدون رسوم خفية. ما نتفق عليه هو ما تدفعه.',
     'val.3h':'الامتثال','val.3p':'مرخصون ومسجلون بالكامل — كل نشاط يُجرى بموجب لوائح عُمان.',
     'val.4h':'التسليم في الوقت المحدد','val.4p':'نحترم المواعيد النهائية ونبقيك على اطلاع في كل مرحلة من المشروع.',
     'sectors.h1':'ثمانية قطاعات <em>مرخصة.</em>','sectors.p':'معتمدة بموجب سجلنا التجاري — محفظة متنوعة تخدم اقتصاد عُمان.',
     'sectors.ctaH':'تحتاج عرض سعر <em>لقطاع محدد؟</em>','sectors.ctaP':'أخبرنا بالقطاع الذي يهمك وسنرسل لك عرضاً مخصصاً.','sectors.ctaB':'اتصل بنا <i class="fas fa-arrow-left"></i>',
-    'services.h1':'ما <em>نقدمه.</em>','services.p':'الأنشطة التجارية المفصلة المرخصة بموجب سجلنا التجاري — بالإضافة إلى خدمات القطاعات التي نقدمها ضمن نطاقنا المعتمد.',
-    'services.actLabel':'الأنشطة المفصلة','services.actTitle':'أربعة أنشطة <em>مرخصة.</em>',
+    'services.h1':'ما <em>نقدمه.</em>','services.p':'الأنشطة التجارية المفصلة المرخصة بموجب تسجيلنا — بالإضافة إلى خدمات القطاعات التي نقدمها ضمن نطاقنا المعتمد.',
+    'services.actLabel':'الأنشطة المفصلة','services.actTitle':'أربعة أنشطة <em>أساسية.</em>',
     'services.sectorLabel':'خدمات القطاعات','services.sectorTitle':'خدمات <em>قطاعية إضافية.</em>',
     'services.sectorDesc':'خدمات نقدمها تحت قطاعاتنا المرخصة الأخرى — دعم الخدمات اللوجستية، الأدوات المنزلية، جمع النفايات، وإصلاح المركبات.',
-    'products.h1':'<em>منتجاتنا.</em>','products.p':'منظمة حسب أنشطتنا التجارية المرخصة الأربعة — كل خط منتجات يقع ضمن نطاق السجل التجاري المعتمد.',
+    'products.h1':'<em>منتجاتنا.</em>','products.p':'منظمة حسب أنشطتنا التجارية الأساسية الأربعة — كل خط منتجات يقع ضمن نطاق أعمالنا المعتمد.',
     'products.ctaH':'تبحث عن <em>منتج محدد؟</em>','products.ctaP':'أرسل لنا متطلباتك وسنوفره لك — بتسعير شفاف وتسليم موثوق.','products.ctaB':'اطلب عرض سعر <i class="fas fa-arrow-left"></i>',
     'import.h1':'<em>واردات معتمدة.</em>','import.p':'منتجات مصرح باستيرادها بموجب سجلنا التجاري، لدعم الاقتصاد الدائري في عُمان.',
     'import.procLabel':'عملية الاستيراد','import.procTitle':'كيف <em>نستورد.</em>',
     'imp.1h':'المتطلبات','imp.1p':'تحدد المواد الخردة أو القابلة لإعادة التدوير المطلوبة.',
     'imp.2h':'التوريد','imp.2p':'نحدد موردين دوليين موثوقين.',
-    'imp.3h':'الامتثال','imp.3p':'جميع الواردات تفي باللوائح العُمانية ونطاق سجلنا التجاري.',
+    'imp.3h':'الامتثال','imp.3p':'جميع الواردات تفي باللوائح العُمانية ونطاقنا المعتمد.',
     'imp.4h':'التسليم','imp.4p':'نتولى الخدمات اللوجستية من البداية إلى النهاية إلى موقعك في عُمان.',
     'gal.h1':'أعمالنا <em>بالصور.</em>','gal.p':'نظرة على القطاعات والمشاريع والمواد التي نعمل بها.',
     'gal.all':'الكل','gal.construction':'البناء','gal.materials':'المواد','gal.recycling':'إعادة التدوير','gal.logistics':'الخدمات اللوجستية','gal.housewares':'الأدوات المنزلية',
     'contact.h1':'يسعدنا <em>أن نسمع منك.</em>','contact.p':'تواصل معنا للحصول على عروض الأسعار أو الشراكات أو الاستفسارات العامة.',
     'con.address':'العنوان','con.addressV':'الحمرية، مسقط، محافظة مسقط، سلطنة عمان<br>ص.ب ٢١١، الرمز البريدي ٢١١',
-    'con.phone':'الهاتف','con.email':'البريد الإلكتروني','con.cr':'السجل التجاري','con.crV':'س.ت ١٦٣٨١٣١ · نشط · صالح حتى ٣١/١٢/٢٠٣٠',
+    'con.phone':'الهاتف','con.email':'البريد الإلكتروني',
     'con.legal':'الشكل القانوني','con.legalV':'شركة ذات مسؤولية محدودة',
+    'con.hq':'المقر الرئيسي','con.hqV':'الحمرية، محافظة مسقط',
     'form.h':'أرسل رسالة','form.sub':'نرد عادةً خلال يوم عمل واحد',
     'form.name':'الاسم الكامل','form.namePh':'اسمك','form.email':'البريد الإلكتروني','form.emailPh':'you@company.com',
     'form.subject':'الموضوع','form.s1':'استفسار عام','form.s2':'البناء والمقاولات','form.s3':'مواد البناء',
     'form.s4':'إعادة التدوير والنفايات','form.s5':'الخدمات اللوجستية والتخزين','form.s6':'الاستيراد / التصدير','form.s7':'شراكة',
     'form.msg':'الرسالة','form.msgPh':'أخبرنا عن متطلباتك...','form.send':'إرسال الرسالة',
-    'foot.about':'التميز في البناء وإعادة التدوير والتجارة من قلب مسقط، عُمان. مرخصون في ثمانية قطاعات بموجب س.ت ١٦٣٨١٣١.',
-    'foot.company':'الشركة','foot.services':'الخدمات','foot.legal':'قانوني',
-    'foot.cr':'س.ت ١٦٣٨١٣١','foot.status':'الحالة: نشط','foot.loc':'مسقط، عمان','foot.cap':'رأس المال: ٥٬٠٠٠ ر.ع','foot.sectors':'٨ قطاعات مرخصة',
-    'foot.copy':'© ٢٠٢٦ شركة ركن العطاء للتجارة والاستثمار ش.م.م. جميع الحقوق محفوظة.'
+    'foot.about':'التميز في البناء وإعادة التدوير والتجارة من قلب مسقط، عُمان. نخدم السلطنة بالجودة والثقة.',
+    'foot.company':'الشركة','foot.services':'الخدمات','foot.legal':'عن الشركة',
+    'foot.status':'الحالة: نشط','foot.loc':'مسقط، عمان','foot.sectors':'٨ قطاعات مرخصة','foot.own':'ملكية عُمانية',
+    'foot.copy':'© شركة ركن العطاء للتجارة والاستثمار ش.م.م. جميع الحقوق محفوظة.'
   }
 };
 
 /* ============================================================
-   DATA — CR-compliant, grouped by activity codes
+   DATA — grouped by activities, no codes in UI
    ============================================================ */
 const sectors = [
-  {ic:'fa-truck-fast',   code:'S13', img:'images/S13.png',
+  {ic:'fa-truck-fast',   code:'Logistics', img:'images/S13.png',
     en:{t:'Logistics Services', d:'End-to-end logistics support for trade and industry.'},
     ar:{t:'الخدمات اللوجستية', d:'دعم لوجستي شامل للتجارة والصناعة.'}},
-  {ic:'fa-utensils',     code:'S28', img:'images/S28.png',
+  {ic:'fa-utensils',     code:'Hospitality', img:'images/S28.png',
     en:{t:'Restaurants & Cafes', d:'Hospitality and food-service operations.'},
     ar:{t:'المطاعم والمقاهي', d:'عمليات الضيافة وخدمات الطعام.'}},
-  {ic:'fa-house',        code:'S32', img:'images/S32.png',
+  {ic:'fa-house',        code:'Housewares', img:'images/S32.png',
     en:{t:'Housewares Trade', d:'Trading of home and household goods.'},
     ar:{t:'تجارة الأدوات المنزلية', d:'تجارة الأدوات المنزلية والمستلزمات.'}},
-  {ic:'fa-trowel-bricks',code:'S42', img:'images/S42.png',
+  {ic:'fa-trowel-bricks',code:'Materials', img:'images/S42.png',
     en:{t:'Building Materials Trading', d:'Supply and trade of construction materials.'},
     ar:{t:'تجارة مواد البناء', d:'توريد وتجارة مواد البناء.'}},
-  {ic:'fa-recycle',      code:'S44', img:'images/S44.png',
+  {ic:'fa-recycle',      code:'Recycling', img:'images/S44.png',
     en:{t:'Waste Collection & Treatment', d:'Collection, treatment and recycling services.'},
     ar:{t:'جمع ومعالجة النفايات', d:'خدمات الجمع والمعالجة وإعادة التدوير.'}},
-  {ic:'fa-helmet-safety',code:'S63', img:'images/S63.png',
+  {ic:'fa-helmet-safety',code:'Construction', img:'images/S63.png',
     en:{t:'Building & Construction', d:'General contracting for residential & non-residential buildings.'},
     ar:{t:'مقاولات البناء والتشييد', d:'مقاولات عامة للمباني السكنية وغير السكنية.'}},
-  {ic:'fa-boxes-stacked',code:'S68', img:'images/P9.png',
+  {ic:'fa-boxes-stacked',code:'Used Goods', img:'images/P9.png',
     en:{t:'Used Goods & Waste', d:'Trading in used goods and recyclable waste.'},
     ar:{t:'البضائع المستعملة والمخلفات', d:'تجارة البضائع المستعملة والنفايات القابلة لإعادة التدوير.'}},
-  {ic:'fa-screwdriver-wrench',code:'S70', img:'images/S70.png',
+  {ic:'fa-screwdriver-wrench',code:'Vehicles', img:'images/S70.png',
     en:{t:'Vehicle Repair Workshops', d:'Maintenance and repair of vehicles.'},
     ar:{t:'ورش إصلاح المركبات', d:'صيانة وإصلاح المركبات.'}}
 ];
 
 const services = [
-  {n:'01', code:'410001',
+  {n:'01', code:'Core',
     en:{t:'Building Construction', d:'General construction of residential and non-residential buildings, executed to Omani standards with quality and safety at the core.'},
     ar:{t:'مقاولات البناء والتشييد', d:'إنشاءات عامة للمباني السكنية وغير السكنية، وفق المعايير العُمانية مع الجودة والسلامة في المقام الأول.'}},
-  {n:'02', code:'466906',
+  {n:'02', code:'Core',
     en:{t:'Wholesale of Metal & Non-Metal Scrap', d:'Wholesale trading of waste, scrap, and materials for recycling — supporting Oman\'s circular economy.'},
     ar:{t:'البيع بالجملة للنفايات والخردة', d:'البيع بالجملة للنفايات والخردة والمواد الخاصة بإعادة التدوير — دعماً للاقتصاد الدائري في عُمان.'}},
-  {n:'03', code:'475208',
+  {n:'03', code:'Core',
     en:{t:'Construction Materials Retail', d:'Specialized retail of construction-materials scrap, including iron scrap, through organized outlets.'},
     ar:{t:'البيع بالتجزئة لسكراب مواد البناء', d:'البيع بالتجزئة في المتاجر المتخصصة لسكراب مواد البناء (يشمل تجارة الحديد الخردة).'}},
-  {n:'04', code:'681004',
+  {n:'04', code:'Core',
     en:{t:'Self-Storage & Commercial Warehouses', d:'Secure, accessible self-storage facilities and public commercial warehouses for businesses and individuals.'},
     ar:{t:'المخازن التجارية العامة', d:'مخازن تجارية عامة ومرافق تخزين ذاتي آمنة وسهلة الوصول للأفراد والشركات.'}}
 ];
 
 const sectorServices = [
-  {n:'05', code:'S32',
+  {n:'05', code:'Sector',
     en:{t:'Household Goods', d:'Everyday housewares and home essentials for retail and wholesale — supplied under our Housewares Trade sector.'},
     ar:{t:'الأدوات المنزلية', d:'أدوات منزلية يومية ومستلزمات للبيع بالتجزئة والجملة — ضمن قطاع تجارة الأدوات المنزلية.'}},
-  {n:'06', code:'S13',
+  {n:'06', code:'Sector',
     en:{t:'Logistics & Freight', d:'Transport, freight and supply-chain support across Oman — under our Logistics Services sector.'},
     ar:{t:'الخدمات اللوجستية والشحن', d:'دعم النقل والشحن وسلسلة التوريد في جميع أنحاء عُمان — ضمن قطاع الخدمات اللوجستية.'}},
-  {n:'07', code:'S70',
+  {n:'07', code:'Sector',
     en:{t:'Vehicle Repair Services', d:'Workshop maintenance and repair for cars and commercial vehicles — under our Vehicle Repair Workshops sector.'},
     ar:{t:'خدمات إصلاح المركبات', d:'صيانة وإصلاح السيارات والمركبات التجارية في الورش — ضمن قطاع ورش إصلاح المركبات.'}},
-  {n:'08', code:'S44',
+  {n:'08', code:'Sector',
     en:{t:'Waste Collection', d:'Scheduled collection of commercial and industrial waste — under our Waste Collection & Treatment sector.'},
     ar:{t:'جمع النفايات', d:'جمع مجدول للنفايات التجارية والصناعية — ضمن قطاع جمع ومعالجة النفايات.'}}
 ];
 
 const productGroups = [
   {
-    code:'410001',
-    en:{title:'Building Construction', sub:'Construction of buildings (general constructions of residential and non-residential buildings)'},
-    ar:{title:'مقاولات البناء والتشييد', sub:'إنشاءات عامة للمباني السكنية وغير السكنية'},
+    code:'Construction',
+    en:{title:'Building Construction', sub:'Residential & non-residential building construction'},
+    ar:{title:'مقاولات البناء والتشييد', sub:'إنشاءات المباني السكنية وغير السكنية'},
     items:[
-      {code:'410001', img:'images/P1.png',
+      {code:'Construction', img:'images/P1.png',
         en:{tag:'Construction', t:'Residential Building Contracting', d:'Full general contracting for residential buildings — from foundation to handover.'},
         ar:{tag:'البناء', t:'مقاولات المباني السكنية', d:'مقاولات عامة كاملة للمباني السكنية — من الأساس حتى التسليم.'}},
-      {code:'410001', img:'images/P2.png',
+      {code:'Construction', img:'images/P2.png',
         en:{tag:'Construction', t:'Non-Residential Construction', d:'Commercial and industrial building construction with compliant project management.'},
         ar:{tag:'البناء', t:'إنشاءات غير سكنية', d:'إنشاءات تجارية وصناعية مع إدارة مشاريع متوافقة.'}}
     ]
   },
   {
-    code:'466906',
-    en:{title:'Wholesale of Metal & Non-Metal Scrap', sub:'Wholesale of metal and non-metal waste and scrap and materials for recycling'},
-    ar:{title:'البيع بالجملة للنفايات والخردة', sub:'البيع بالجملة للنفايات والخردة والمواد الخاصة بإعادة التدوير'},
+    code:'Recycling',
+    en:{title:'Metal & Non-Metal Scrap Wholesale', sub:'Wholesale trading of waste, scrap, and recycling materials'},
+    ar:{title:'البيع بالجملة للنفايات والخردة', sub:'البيع بالجملة للنفايات والخردة ومواد إعادة التدوير'},
     items:[
-      {code:'466906', img:'images/P3.png',
+      {code:'Recycling', img:'images/P3.png',
         en:{tag:'Recycling', t:'Metal Scrap — Wholesale', d:'Wholesale supply of ferrous and non-ferrous metal scrap for recycling.'},
         ar:{tag:'إعادة التدوير', t:'خردة المعادن — بالجملة', d:'توريد بالجملة لخردة المعادن الحديدية وغير الحديدية لإعادة التدوير.'}},
-      {code:'466906', img:'images/P4.png',
+      {code:'Recycling', img:'images/P4.png',
         en:{tag:'Recycling', t:'Non-Metal Scrap', d:'Plastic, paper and other non-metal recyclable materials in bulk.'},
         ar:{tag:'إعادة التدوير', t:'خردة غير معدنية', d:'بلاستيك وورق ومواد أخرى قابلة لإعادة التدوير بالجملة.'}}
     ]
   },
   {
-    code:'475208',
-    en:{title:'Construction Materials Retail', sub:'Retail sale in specialized stores of construction materials scrap (including iron scrap)'},
-    ar:{title:'البيع بالتجزئة لسكراب مواد البناء', sub:'البيع بالتجزئة في المتاجر المتخصصة لسكراب مواد البناء (يشمل الحديد الخردة)'},
+    code:'Materials',
+    en:{title:'Construction Materials Retail', sub:'Retail sale of construction materials scrap (including iron scrap)'},
+    ar:{title:'البيع بالتجزئة لسكراب مواد البناء', sub:'البيع بالتجزئة لسكراب مواد البناء (يشمل الحديد الخردة)'},
     items:[
-      {code:'475208', img:'images/P5.png',
+      {code:'Materials', img:'images/P5.png',
         en:{tag:'Materials', t:'Iron Scrap — Retail', d:'Retail supply of iron scrap from specialized stores for small and medium projects.'},
         ar:{tag:'المواد', t:'الحديد الخردة — تجزئة', d:'بيع بالتجزئة للحديد الخردة من المتاجر المتخصصة للمشاريع الصغيرة والمتوسطة.'}},
-      {code:'475208', img:'images/P6.png',
+      {code:'Materials', img:'images/P6.png',
         en:{tag:'Materials', t:'Building Materials Scrap', d:'Reclaimed and scrap building materials — graded and ready for reuse.'},
         ar:{tag:'المواد', t:'سكراب مواد البناء', d:'مواد بناء مستصلحة وسكراب — مصنفة وجاهزة لإعادة الاستخدام.'}}
     ]
   },
   {
-    code:'681004',
+    code:'Storage',
     en:{title:'Self-Storage & Commercial Warehouses', sub:'Self-storage facilities and public commercial warehouses'},
     ar:{title:'المخازن التجارية العامة', sub:'مرافق التخزين الذاتي والمخازن التجارية العامة'},
     items:[
-      {code:'681004', img:'images/P7.png',
+      {code:'Storage', img:'images/P7.png',
         en:{tag:'Storage', t:'Self-Storage Units', d:'Secure, accessible self-storage for personal and business use.'},
         ar:{tag:'التخزين', t:'وحدات التخزين الذاتي', d:'تخزين ذاتي آمن وسهل الوصول للاستخدام الشخصي والتجاري.'}},
-      {code:'681004', img:'images/P8.png',
+      {code:'Storage', img:'images/P8.png',
         en:{tag:'Storage', t:'Public Commercial Warehouses', d:'Large-scale commercial warehousing with flexible terms.'},
         ar:{tag:'التخزين', t:'المخازن التجارية العامة', d:'مستودعات تجارية واسعة النطاق بشروط مرنة.'}}
     ]
@@ -1502,10 +1369,10 @@ const productGroups = [
 ];
 
 const imports = [
-  {code:'20060', img:'images/20060.png',
+  {code:'Recycling Import', img:'images/20060PNG.PNG',
     en:{t:'Waste, Scrap & Recycling Materials', d:'Authorized import of recyclable waste and scrap materials for processing and re-use.'},
     ar:{t:'النفايات والخردة والمواد الخاصة بإعادة التدوير', d:'استيراد معتمد للنفايات والخردة والمواد القابلة لإعادة التدوير للمعالجة وإعادة الاستخدام.'}},
-  {code:'20206', img:'images/20206.png',
+  {code:'Materials Import', img:'images/20206.PNG.PNG',
     en:{t:'Construction Materials Scrap', d:'Including iron scrap — imported for trading, recycling, and industrial supply.'},
     ar:{t:'سكراب مواد البناء', d:'يشمل الحديد الخردة — يُستورد للتجارة وإعادة التدوير والتوريد الصناعي.'}}
 ];
@@ -1528,8 +1395,8 @@ const gallery = [
   {cat:'housewares',   img:'images/P9.png', en:'Household goods', ar:'الأدوات المنزلية'},
   {cat:'logistics',    img:'images/S70.png', en:'Vehicle repair', ar:'ورشة المركبات'},
   {cat:'logistics',    img:'images/P12.png', en:'Waste collection', ar:'جمع النفايات'},
-  {cat:'recycling',    img:'images/20060.png', en:'Recycling import', ar:'استيراد إعادة التدوير'},
-  {cat:'materials',    img:'images/20206.png', en:'Scrap import', ar:'استيراد السكراب'}
+  {cat:'recycling',    img:'images/20060PNG.PNG', en:'Recycling import', ar:'استيراد إعادة التدوير'},
+  {cat:'materials',    img:'images/20206.PNG.PNG', en:'Scrap import', ar:'استيراد السكراب'}
 ];
 
 const marqueeItems = {
@@ -1556,7 +1423,7 @@ function sectorCard(s){
     <div class="img">${imgTag(s.img, l.t)}</div>
     <div class="ic"><i class="fas ${s.ic}"></i></div>
     <h3>${l.t}</h3><p>${l.d}</p>
-    <div class="code">${LANG==='ar'?'رمز':'Code'} ${s.code}</div>
+    <div class="code">${s.code}</div>
   </div>`;
 }
 function homeSectorCard(s){
@@ -1566,7 +1433,7 @@ function homeSectorCard(s){
     <div class="hs-body">
       <div class="hs-ic"><i class="fas ${s.ic}"></i></div>
       <h4>${l.t}</h4>
-      <div class="code">${LANG==='ar'?'رمز':'Code'} ${s.code}</div>
+      <div class="code">${s.code}</div>
     </div>
   </div>`;
 }
@@ -1574,7 +1441,7 @@ function serviceCard(s){
   const l = s[LANG];
   return `<div class="service">
     <div class="num">${s.n}</div>
-    <div><h3>${l.t}</h3><p>${l.d}</p><span class="tag">${LANG==='ar'?'رمز':'Code'} ${s.code}</span></div>
+    <div><h3>${l.t}</h3><p>${l.d}</p><span class="tag">${s.code}</span></div>
   </div>`;
 }
 function productCard(p){
@@ -1583,7 +1450,7 @@ function productCard(p){
     <div class="p-img">${imgTag(p.img, l.t)}<span class="p-tag">${l.tag}</span></div>
     <div class="p-body">
       <h3>${l.t}</h3><p>${l.d}</p>
-      <div class="p-meta"><span>${LANG==='ar'?'رمز':'Code'} ${p.code}</span><i class="fas fa-arrow-${LANG==='ar'?'left':'right'}"></i></div>
+      <div class="p-meta"><span>${p.code}</span><i class="fas fa-arrow-${LANG==='ar'?'left':'right'}"></i></div>
     </div>
   </div>`;
 }
@@ -1599,16 +1466,16 @@ function importCard(i){
   return `<div class="import-card">
     <div class="im-img">${imgTag(i.img, l.t)}</div>
     <h3>${l.t}</h3>
-    <div class="code">${LANG==='ar'?'رمز المنتج':'Product Code'} ${i.code}</div>
+    <div class="code">${i.code}</div>
     <p>${l.d}</p>
   </div>`;
 }
 function productGroupBlock(g){
   const l = g[LANG];
   return `<div class="prod-group">
-    <div class="prod-group-head" data-code="${g.code}">
+    <div class="prod-group-head">
       <h3>${l.title}</h3>
-      <div class="pg-code">${LANG==='ar'?'رمز النشاط':'Activity Code'} ${g.code}</div>
+      <div class="pg-code">${g.code}</div>
     </div>
     <div class="products-grid">${g.items.map(productCard).join('')}</div>
   </div>`;
@@ -1653,7 +1520,7 @@ function applyI18n(){
   });
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
-  document.getElementById('langBtn').textContent = LANG==='ar' ? 'ع | EN' : 'EN | ع';
+  document.getElementById('langBtn').textContent = LANG==='ar' ? 'AR| EN' : 'EN | AR';
   renderAll();
 }
 function toggleLang(){
