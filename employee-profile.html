@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Profile — Rukn Al-Ataa Trading & Investment Co. LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+:root {
+  --plum: #241426;
+  --plum-2: #311B34;
+  --plum-3: #170B18;
+  --gold: #C5A059;
+  --gold-2: #E6C988;
+  --gold-3: #9A7835;
+  --rose: #A85D55;
+  --rose-2: #D4958D;
+  --stone: #F6F2EB;
+  --stone-2: #EDE6DA;
+  --stone-3: #E3D8C6;
+  --ink: #1D1820;
+  --muted: #6E6270;
+  --sage: #4E6E5D;
+  --white: #FFFFFF;
+  --line: rgba(36,20,38,.10);
+}
+
+html, body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+}
+
+/* ============================================
+   BODY — S63.png BACKGROUND WITH SOFT OVERLAY
+============================================ */
+body {
+  background-color: var(--stone-2);
+  background-image:
+    linear-gradient(135deg, rgba(246,242,235,.92) 0%, rgba(237,230,218,.88) 55%, rgba(227,216,198,.94) 100%),
+    url('images/S63.png');
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   PRINT BUTTON
+============================================ */
+.print-btn {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, var(--plum), var(--plum-3));
+  color: var(--gold-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  box-shadow: 0 10px 28px rgba(23,11,24,.35);
+  transition: all .3s ease;
+}
+.print-btn:hover {
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  color: var(--plum-3);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   CARD WRAPPER
+============================================ */
+.card-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cardEntry .5s ease;
+}
+
+@keyframes cardEntry {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.employee-card {
+  background: var(--stone);
+  width: 100%;
+  max-width: 1320px;
+  height: 100%;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 28px 70px rgba(23,11,24,.22), 0 0 0 1px rgba(197,160,89,.45);
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* ============================================
+   TOP HEADER — PURE WHITE + CRYSTAL CLEAR LOGO
+============================================ */
+.emp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: #FFFFFF;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  border-bottom: 2px solid var(--gold);
+  min-height: 88px;
+}
+
+.emp-header::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--plum-3), var(--gold), var(--rose), var(--gold), var(--plum-3));
+}
+
+.emp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Logo container — pure white, no dark filters, 100% clear */
+.emp-header-logo {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  padding: 4px;
+}
+
+.emp-header-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.emp-header-logo i {
+  color: var(--plum);
+  font-size: 2.2rem;
+}
+
+.emp-header-text .brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--plum);
+  line-height: 1;
+}
+
+.emp-header-text .sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem;
+  letter-spacing: 2.6px;
+  color: var(--gold-3);
+  margin-top: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.emp-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.emp-header-badge {
+  background: linear-gradient(135deg, var(--plum), var(--plum-3));
+  color: var(--gold-2);
+  padding: 7px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+}
+
+.emp-header-since {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .5rem;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   BODY — CLEAN 3-COLUMN LUXURY LAYOUT
+============================================ */
+.emp-body {
+  display: grid;
+  grid-template-columns: 275px 1fr 1fr;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  position: relative;
+  background: var(--stone);
+}
+
+/* ============================================
+   SIDEBAR — DEEP PLUM EXECUTIVE COLUMN
+============================================ */
+.emp-sidebar {
+  background: linear-gradient(180deg, var(--plum) 0%, var(--plum-3) 100%);
+  padding: 26px 20px;
+  border-right: 3px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle gold line inside sidebar */
+.emp-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(197,160,89,.22);
+  pointer-events: none;
+}
+
+.emp-sidebar::-webkit-scrollbar { width: 4px; }
+.emp-sidebar::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+/* Clean, classic circular photo — simple & elegant */
+.emp-photo-frame {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold-3), var(--rose));
+  box-shadow: 0 10px 26px rgba(0,0,0,.45);
+}
+
+.emp-photo {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--plum-2);
+  border: 3px solid var(--plum-3);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.emp-photo .initials {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  color: var(--gold-2);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.emp-status {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4E6E5D;
+  border: 3px solid var(--plum-3);
+  z-index: 3;
+}
+
+.emp-sidebar-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.emp-sidebar-designation {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .56rem;
+  font-weight: 700;
+  color: var(--plum-3);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  position: relative;
+  z-index: 1;
+}
+
+.emp-sidebar-id {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: 1.8px;
+  color: var(--gold-2);
+  padding: 7px 16px;
+  background: rgba(197,160,89,.12);
+  border: 1px solid var(--gold);
+  font-weight: 700;
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   CONTENT COLUMNS — LIGHT & CRISP CARDS
+============================================ */
+.emp-content {
+  padding: 20px 22px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 1;
+  background: var(--stone);
+  border-right: 1px solid var(--line);
+}
+
+.emp-content:last-child { border-right: none; }
+
+.emp-content::-webkit-scrollbar { width: 5px; }
+.emp-content::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+.emp-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  letter-spacing: 1.2px;
+  color: var(--plum);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.emp-section-title i {
+  color: var(--gold-3);
+  font-size: .82rem;
+}
+
+.emp-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin-bottom: 18px;
+}
+
+.emp-info-item {
+  padding: 7px 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(36,20,38,.08);
+  border-left: 3px solid var(--gold);
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(36,20,38,.04);
+}
+
+.emp-info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.emp-info-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .48rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.emp-info-label i {
+  color: var(--gold-3);
+  font-size: .52rem;
+}
+
+.emp-info-value {
+  font-size: .75rem;
+  color: var(--plum);
+  font-weight: 700;
+  line-height: 1.38;
+  word-break: break-word;
+}
+
+/* ============================================
+   COLLAPSIBLE BLOCKS — CLEAN LIGHT ACCORDION
+============================================ */
+.emp-block-wrapper {
+  margin-bottom: 10px;
+  border: 1px solid rgba(197,160,89,.4);
+  background: #FFFFFF;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.emp-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  background: linear-gradient(135deg, var(--stone-2), var(--stone-3));
+  border-left: 3px solid var(--plum);
+  cursor: pointer;
+  user-select: none;
+}
+
+.emp-block-header .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem;
+  font-weight: 700;
+  color: var(--plum);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.emp-block-header .title i {
+  color: var(--gold-3);
+  font-size: .7rem;
+}
+
+.emp-block-header .toggle-icon {
+  color: var(--gold-3);
+  font-size: .66rem;
+  transition: transform .3s;
+}
+
+.emp-block-wrapper.open .emp-block-header .toggle-icon {
+  transform: rotate(180deg);
+}
+
+.emp-block-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+  font-size: .72rem;
+  color: var(--ink);
+  line-height: 1.65;
+  padding: 0 14px;
+  background: #FFFFFF;
+  white-space: pre-line;
+}
+
+.emp-block-wrapper.open .emp-block-content {
+  max-height: 260px;
+  padding: 11px 14px;
+  overflow-y: auto;
+  border-top: 1px dashed rgba(197,160,89,.45);
+}
+
+/* ============================================
+   FOOTER — PLUM & GOLD EXECUTIVE BAR
+============================================ */
+.emp-footer {
+  background: linear-gradient(105deg, var(--plum-3) 0%, var(--plum) 45%, var(--gold-3) 100%);
+  padding: 11px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+  border-top: 2px solid var(--gold);
+}
+
+.emp-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.emp-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .52rem;
+  color: rgba(246,242,235,.92);
+  font-weight: 500;
+}
+
+.emp-footer-item i {
+  color: var(--gold-2);
+  font-size: .62rem;
+}
+
+.emp-footer-item a {
+  color: var(--gold-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.emp-footer-right {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .95rem;
+  letter-spacing: 1.5px;
+  color: var(--gold-2);
+  font-weight: 700;
+}
+
+/* ============================================
+   LOADING & NOT FOUND
+============================================ */
+.loading-screen, .not-found-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, var(--plum-3), var(--plum));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+  text-align: center;
+}
+
+.loading-screen i {
+  font-size: 3rem;
+  color: var(--gold);
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-screen p {
+  color: var(--stone);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  letter-spacing: 2px;
+}
+
+.not-found-screen h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--stone);
+  margin-bottom: 10px;
+}
+
+.not-found-screen p {
+  color: rgba(246,242,235,.85);
+  font-size: .82rem;
+  max-width: 400px;
+  line-height: 1.7;
+}
+
+.not-found-screen .icon-circle {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(168,93,85,.25);
+  border: 2px solid rgba(168,93,85,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.not-found-screen .icon-circle i {
+  font-size: 2.4rem;
+  color: var(--rose-2);
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1100px) {
+  .emp-body { grid-template-columns: 240px 1fr; }
+  .emp-content:nth-child(3) {
+    grid-column: 1 / -1;
+    border-top: 2px solid var(--gold);
+  }
+}
+
+@media (max-width: 900px) {
+  html, body { overflow: auto; height: auto; }
+  .card-wrapper { max-height: none; height: auto; }
+  .employee-card { max-height: none; height: auto; }
+  .emp-body { grid-template-columns: 1fr; }
+  .emp-sidebar { border-right: none; border-bottom: 3px solid var(--gold); }
+  .emp-header { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 16px; }
+  .emp-header-right { align-items: flex-start; }
+  .print-btn span { display: none; }
+}
+
+/* ============================================
+   PRINT
+============================================ */
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+
+  html, body {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-btn, .loading-screen, .not-found-screen { display: none !important; }
+
+  .card-wrapper {
+    display: block !important;
+    max-height: none !important;
+    height: auto !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    animation: none !important;
+  }
+
+  .employee-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: var(--stone) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .emp-body {
+    display: grid !important;
+    grid-template-columns: 190px 1fr 1fr !important;
+    overflow: visible !important;
+    background: var(--stone) !important;
+  }
+
+  .emp-sidebar, .emp-content {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .emp-block-content {
+    max-height: none !important;
+    padding: 8px 12px !important;
+    overflow: visible !important;
+  }
+
+  .emp-info-item, .emp-block-wrapper {
+    page-break-inside: avoid !important;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="printProfile()" title="Print Employee Profile">
+  <i class="fas fa-print"></i>
+  <span>Print Profile</span>
+</button>
+
+<div class="loading-screen" id="loading">
+  <i class="fas fa-spinner"></i>
+  <p>LOADING EMPLOYEE PROFILE</p>
+</div>
+
+<div class="not-found-screen" id="notFound" style="display: none;">
+  <div class="icon-circle"><i class="fas fa-user-slash"></i></div>
+  <h2>EMPLOYEE NOT FOUND</h2>
+  <p>This employee ID is either invalid or has been removed from our records.</p>
+  <p style="margin-top: 20px; font-size: .65rem; letter-spacing: 2px; color: var(--gold-2); font-family: 'JetBrains Mono', monospace;">RUKN AL-ATAA TRADING &amp; INVESTMENT</p>
+</div>
+
+<div class="card-wrapper" id="profileCard" style="display: none;">
+  <div class="employee-card">
+
+    <!-- ============ PURE WHITE HEADER — CLEAR LOGO ============ -->
+    <div class="emp-header">
+      <div class="emp-header-left">
+        <div class="emp-header-logo">
+          <img src="logo.png" alt="Rukn Al-Ataa" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-award\'></i>'">
+        </div>
+        <div class="emp-header-text">
+          <div class="brand">RUKN AL-ATAA</div>
+          <div class="sub">TRADING &amp; INVESTMENT CO. LLC | MUSCAT</div>
+        </div>
+      </div>
+      <div class="emp-header-right">
+        <div class="emp-header-badge">
+          <i class="fas fa-id-badge"></i> EMPLOYEE PROFILE
+        </div>
+        <div class="emp-header-since">SULTANATE OF OMAN</div>
+      </div>
+    </div>
+
+    <!-- ============ BODY ============ -->
+    <div class="emp-body">
+
+      <!-- SIDEBAR -->
+      <div class="emp-sidebar">
+        <div class="emp-photo-frame">
+          <div class="emp-photo" id="photoBox">
+            <span class="initials" id="initials">--</span>
+          </div>
+          <div class="emp-status"></div>
+        </div>
+        <h1 class="emp-sidebar-name" id="empName">—</h1>
+        <div class="emp-sidebar-designation">
+          <i class="fas fa-briefcase"></i>
+          <span id="empDesig">—</span>
+        </div>
+        <div class="emp-sidebar-id" id="empId">—</div>
+      </div>
+
+      <!-- COLUMN 1 -->
+      <div class="emp-content">
+        <div class="emp-section-title"><i class="fas fa-user"></i> Personal Information</div>
+        <div class="emp-info-grid">
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-user-tag"></i> Full Name</div><div class="emp-info-value" id="empFullName">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-user"></i> Surname</div><div class="emp-info-value" id="empSurname">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-birthday-cake"></i> Date of Birth</div><div class="emp-info-value" id="empDob">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-venus-mars"></i> Gender</div><div class="emp-info-value" id="empGender">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-tint"></i> Blood Group</div><div class="emp-info-value" id="empBlood">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-flag"></i> Nationality</div><div class="emp-info-value" id="empNationality">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-male"></i> Father's Name</div><div class="emp-info-value" id="empFather">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-female"></i> Mother's Name</div><div class="emp-info-value" id="empMother">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-id-card"></i> Civil ID</div><div class="emp-info-value" id="empCnic">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-passport"></i> Passport No</div><div class="emp-info-value" id="empPassport">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-pray"></i> Religion</div><div class="emp-info-value" id="empReligion">—</div></div>
+          <div class="emp-info-item full-width"><div class="emp-info-label"><i class="fas fa-map-marker-alt"></i> Address</div><div class="emp-info-value" id="empAddress">—</div></div>
+        </div>
+
+        <div class="emp-section-title"><i class="fas fa-briefcase"></i> Employment Details</div>
+        <div class="emp-info-grid">
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-building"></i> Company</div><div class="emp-info-value" id="empCompany">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-user-tie"></i> Designation</div><div class="emp-info-value" id="empDesignation2">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-id-badge"></i> Employee Card No</div><div class="emp-info-value" id="empCardNo">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-calendar-plus"></i> Employment Issue</div><div class="emp-info-value" id="empEmploymentIssue">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-calendar-times"></i> Employment Expiry</div><div class="emp-info-value" id="empEmploymentExpiry">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-calendar-check"></i> Joining Date</div><div class="emp-info-value" id="empJoining">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-passport"></i> Passport Issue</div><div class="emp-info-value" id="empPassportIssue">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-passport"></i> Passport Expiry</div><div class="emp-info-value" id="empPassportExpiry">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-calendar-check"></i> National ID Issue</div><div class="emp-info-value" id="empIssue">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-calendar-xmark"></i> National ID Expiry</div><div class="emp-info-value" id="empExpire">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-star"></i> Performance Rating</div><div class="emp-info-value" id="empRating">—</div></div>
+        </div>
+      </div>
+
+      <!-- COLUMN 2 -->
+      <div class="emp-content">
+        <div class="emp-section-title"><i class="fas fa-address-book"></i> Contact Details</div>
+        <div class="emp-info-grid">
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-phone"></i> Mobile</div><div class="emp-info-value" id="empPhone">—</div></div>
+          <div class="emp-info-item"><div class="emp-info-label"><i class="fas fa-envelope"></i> Email</div><div class="emp-info-value" id="empEmail">—</div></div>
+          <div class="emp-info-item full-width"><div class="emp-info-label"><i class="fas fa-globe"></i> Website</div><div class="emp-info-value" id="empWebsite">—</div></div>
+        </div>
+
+        <div class="emp-block-wrapper" onclick="toggleBlock(this)">
+          <div class="emp-block-header">
+            <div class="title"><i class="fas fa-tasks"></i> Job Description</div>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+          </div>
+          <div class="emp-block-content" id="empJobDesc">—</div>
+        </div>
+
+        <div class="emp-block-wrapper" onclick="toggleBlock(this)">
+          <div class="emp-block-header">
+            <div class="title"><i class="fas fa-list-check"></i> Responsibilities</div>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+          </div>
+          <div class="emp-block-content" id="empResponsibilities">—</div>
+        </div>
+
+        <div class="emp-block-wrapper" onclick="toggleBlock(this)">
+          <div class="emp-block-header">
+            <div class="title"><i class="fas fa-star"></i> Skills</div>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+          </div>
+          <div class="emp-block-content" id="empSkills">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="emp-footer">
+      <div class="emp-footer-left">
+        <div class="emp-footer-item"><i class="fas fa-map-marker-alt"></i><span>Al Khuwair, Muscat, Sultanate of Oman</span></div>
+        <div class="emp-footer-item"><i class="fas fa-phone"></i><a href="tel:+96890000000">+968 9000 0000</a></div>
+        <div class="emp-footer-item"><i class="fas fa-mobile-alt"></i><a href="tel:+96890000001">+968 9000 0001</a></div>
+        <div class="emp-footer-item"><i class="fas fa-phone-volume"></i><a href="tel:+96824490000">Tel: +968-2449-0000</a></div>
+        <div class="emp-footer-item"><i class="fas fa-fax"></i><a href="tel:+96824490001">Fax: +968-2449-0001</a></div>
+        <div class="emp-footer-item"><i class="fas fa-envelope"></i><a href="mailto:info@rukn-alataa.com">info@rukn-alataa.com</a></div>
+        <div class="emp-footer-item"><i class="fas fa-globe"></i><a href="https://www.rukn-alataa.com" target="_blank">www.rukn-alataa.com</a></div>
+      </div>
+      <div class="emp-footer-right">RUKN AL-ATAA</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toggleBlock(el) { el.classList.toggle('open'); }
+
+  function printProfile() {
+    document.querySelectorAll('.emp-block-wrapper').forEach(el => el.classList.add('open'));
+    window.print();
+    setTimeout(() => {
+      document.querySelectorAll('.emp-block-wrapper').forEach(el => el.classList.remove('open'));
+    }, 500);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const empId = params.get('id');
+
+  setTimeout(() => {
+    if (!empId) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('notFound').style.display = 'flex';
+      return;
+    }
+
+    fetch('employees.json')
+      .then(res => res.json())
+      .then(data => {
+        let emp = data[empId];
+        if (!emp) emp = Object.values(data).find(e => e.employeeId === empId);
+
+        if (!emp) {
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('notFound').style.display = 'flex';
+          return;
+        }
+
+        const set = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val || '—';
+        };
+
+        set('empName', emp.name); set('empFullName', emp.name); set('empSurname', emp.surname);
+        set('empDesig', emp.designation); set('empDesignation2', emp.designation);
+        set('empId', emp.employeeId || empId);
+        set('empCardNo', emp.employmentCardNo || emp.employeeId || empId);
+        set('empDob', emp.dob); set('empGender', emp.gender); set('empBlood', emp.bloodGroup);
+        set('empNationality', emp.nationality); set('empReligion', emp.religion);
+        set('empFather', emp.fatherName); set('empMother', emp.motherName);
+        set('empCnic', emp.cnic); set('empPassport', emp.passport);
+        set('empAddress', emp.address); set('empIssue', emp.issueDate); set('empExpire', emp.expiryDate);
+        set('empJoining', emp.joiningDate); set('empPassportIssue', emp.passportIssue);
+        set('empPassportExpiry', emp.passportExpiry); set('empEmploymentIssue', emp.employmentIssue);
+        set('empEmploymentExpiry', emp.employmentExpiry); set('empCompany', emp.company);
+        set('empPhone', emp.phone); set('empEmail', emp.email); set('empWebsite', emp.website);
+        set('empJobDesc', emp.jobDescription); set('empResponsibilities', emp.responsibilities);
+        set('empSkills', emp.skills);
+
+        if (emp.starRating) {
+          const stars = '★'.repeat(emp.starRating) + '☆'.repeat(5 - emp.starRating);
+          document.getElementById('empRating').textContent = stars + ' (' + emp.starRating + '/5)';
+        }
+
+        const photoBox = document.getElementById('photoBox');
+        if (emp.photo) {
+          const img = new Image();
+          img.onload = () => { photoBox.innerHTML = `<img src="${emp.photo}" alt="${emp.name}">`; };
+          img.onerror = () => {
+            const initials = (emp.name || '--').split(' ').map(n => n[0]).slice(0,2).join('').toUpperCase();
+            document.getElementById('initials').textContent = initials;
+          };
+          img.src = emp.photo;
+        } else {
+          const initials = (emp.name || '--').split(' ').map(n => n[0]).slice(0,2).join('').toUpperCase();
+          document.getElementById('initials').textContent = initials;
+        }
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('profileCard').style.display = 'flex';
+      })
+      .catch(() => {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('notFound').style.display = 'flex';
+      });
+  }, 300);
+</script>
+
+</body>
+</html>
