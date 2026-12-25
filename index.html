@@ -33,11 +33,25 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1
 
 /* LOGO CLEANUP */
 .brand img,.foot-brand img,.cine-stamp img{
-  background:transparent !important;border:none !important;border-radius:0 !important;
-  padding:0 !important;box-shadow:none !important;
+  background:transparent !important;
+  border:none !important;
+  border-radius:0 !important;
+  padding:0 !important;
+  box-shadow:none !important;
 }
-footer.site-foot .foot-brand img,.cine-stamp img{
-  mix-blend-mode:screen;filter:brightness(1.08) contrast(1.05);
+
+/* Footer logo — pure white so it pops on dark plum footer */
+footer.site-foot .foot-brand img{
+  mix-blend-mode: normal !important;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(197,160,89,.35)) !important;
+  opacity: 1 !important;
+}
+
+/* Hero stamp logo — keep bright/visible on dark stamp */
+.cine-stamp img{
+  mix-blend-mode: normal !important;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.5)) !important;
+  opacity: 1 !important;
 }
 
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:9999;background:linear-gradient(90deg,var(--gold),var(--rose-2),var(--gold-2));box-shadow:0 0 18px rgba(197,160,89,.65);transition:width .1s}
@@ -606,7 +620,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
   </div>
   <div class="tb-right">
     <a href="tel:+96893941999"><i class="fas fa-phone" style="margin-right:6px"></i>+968 9282 9734</a>
-    <a href="mailto:allbbaaamahmd@gmail.com"><i class="fas fa-envelope" style="margin-right:6px"></i>allbbaaamahmd@gmail.com</a>
+    <a href="site@ruknalatta.com"><i class="fas fa-envelope" style="margin-right:6px"></i>site@ruknalatta.com</a>
   </div>
 </div>
 
@@ -1044,7 +1058,7 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
         <div class="contact-info">
           <div class="ci-item"><div class="ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="k" data-i18n="con.address">Address</div><div class="v" data-i18n="con.addressV">Alhamrya, Muscat, Muscat Governorate, Sultanate of Oman<br>P.O. Box 211, Postal Code 211</div></div></div>
           <div class="ci-item"><div class="ic"><i class="fas fa-phone"></i></div><div><div class="k" data-i18n="con.phone">Phone</div><div class="v"><a href="tel:+96893941999">+968 9282 9734</a></div></div></div>
-          <div class="ci-item"><div class="ic"><i class="fas fa-envelope"></i></div><div><div class="k" data-i18n="con.email">Email</div><div class="v"><a href="mailto:allbbaaamahmd@gmail.com">allbbaaamahmd@gmail.com</a></div></div></div>
+          <div class="ci-item"><div class="ic"><i class="fas fa-envelope"></i></div><div><div class="k" data-i18n="con.email">Email</div><div class="v"><a href="mailto:site@ruknalatta.com">site@ruknalatta.com</a></div></div></div>
           <div class="ci-item"><div class="ic"><i class="fas fa-certificate"></i></div><div><div class="k" data-i18n="con.legal">Legal Form</div><div class="v" data-i18n="con.legalV">Limited Liability Company</div></div></div>
           <div class="ci-item"><div class="ic"><i class="fas fa-map-pin"></i></div><div><div class="k" data-i18n="con.hq">Headquarter</div><div class="v" data-i18n="con.hqV">Alhamrya, Muscat Governorate</div></div></div>
         </div>
