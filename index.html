@@ -1065,22 +1065,26 @@ footer.site-foot::before{content:'RUKN';position:absolute;bottom:-80px;right:-20
         <div class="contact-panel">
           <h3 data-i18n="form.h">Send a message</h3>
           <div class="sub" data-i18n="form.sub">We usually respond within one business day</div>
-          <form onsubmit="submitForm(event)">
-            <div class="form-group"><label data-i18n="form.name">Full Name</label><input type="text" required data-i18n-ph="form.namePh" placeholder="Your name"></div>
-            <div class="form-group"><label data-i18n="form.email">Email</label><input type="email" required data-i18n-ph="form.emailPh" placeholder="you@company.com"></div>
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <input type="hidden" name="access_key" value="a83de58e-78c6-4910-bf41-4d15871f423f">
+            <input type="hidden" name="subject" value="New Website Enquiry — Rukn Al-Ataa">
+            <input type="hidden" name="from_name" value="Rukn Al-Ataa Website">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="form-group"><label data-i18n="form.name">Full Name</label><input type="text" name="name" required autocomplete="name" data-i18n-ph="form.namePh" placeholder="Your name"></div>
+            <div class="form-group"><label data-i18n="form.email">Email</label><input type="email" name="email" required autocomplete="email" data-i18n-ph="form.emailPh" placeholder="you@company.com"></div>
             <div class="form-group"><label data-i18n="form.subject">Subject</label>
-              <select>
-                <option data-i18n="form.s1">General Enquiry</option>
-                <option data-i18n="form.s2">Construction & Contracting</option>
-                <option data-i18n="form.s3">Building Materials</option>
-                <option data-i18n="form.s4">Recycling & Waste</option>
-                <option data-i18n="form.s5">Logistics & Warehousing</option>
-                <option data-i18n="form.s6">Import / Export</option>
-                <option data-i18n="form.s7">Partnership</option>
+              <select name="enquiry_subject" required>
+                <option value="General Enquiry" data-i18n="form.s1">General Enquiry</option>
+                <option value="Construction & Contracting" data-i18n="form.s2">Construction & Contracting</option>
+                <option value="Building Materials" data-i18n="form.s3">Building Materials</option>
+                <option value="Recycling & Waste" data-i18n="form.s4">Recycling & Waste</option>
+                <option value="Logistics & Warehousing" data-i18n="form.s5">Logistics & Warehousing</option>
+                <option value="Import / Export" data-i18n="form.s6">Import / Export</option>
+                <option value="Partnership" data-i18n="form.s7">Partnership</option>
               </select>
             </div>
-            <div class="form-group"><label data-i18n="form.msg">Message</label><textarea required data-i18n-ph="form.msgPh" placeholder="Tell us about your requirement..."></textarea></div>
-            <button type="submit"><span data-i18n="form.send">Send Message</span> <i class="fas fa-paper-plane"></i></button>
+            <div class="form-group"><label data-i18n="form.msg">Message</label><textarea name="message" required rows="5" data-i18n-ph="form.msgPh" placeholder="Tell us about your requirement..."></textarea></div>
+            <button id="contactSubmit" type="submit"><span data-i18n="form.send">Send Message</span> <i class="fas fa-paper-plane"></i></button>
           </form>
         </div>
       </div>
@@ -1687,10 +1691,36 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
 }
-function submitForm(e){
+async function submitForm(e){
   e.preventDefault();
-  toast(LANG==='ar' ? 'شكراً — تم استلام رسالتك.' : 'Thank you — your message has been received.');
-  e.target.reset();
+  const form = e.currentTarget;
+  const submitButton = document.getElementById('contactSubmit');
+  const originalButtonHTML = submitButton.innerHTML;
+  submitButton.disabled = true;
+  submitButton.style.opacity = '0.65';
+  submitButton.style.cursor = 'wait';
+  submitButton.innerHTML = LANG === 'ar' ? 'جارٍ الإرسال...' : 'Sending...';
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: new FormData(form)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Message could not be sent.');
+    }
+    toast(LANG === 'ar' ? 'شكراً — تم إرسال رسالتك بنجاح.' : 'Thank you — your message has been sent successfully.');
+    form.reset();
+  } catch (error) {
+    console.error('Web3Forms submission failed:', error);
+    toast(LANG === 'ar' ? 'تعذر إرسال الرسالة. يرجى المحاولة مرة أخرى.' : 'Sorry, your message could not be sent. Please try again.');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.style.opacity = '';
+    submitButton.style.cursor = '';
+    submitButton.innerHTML = originalButtonHTML;
+  }
 }
 document.getElementById('galleryTabs').addEventListener('click', e=>{
   const btn = e.target.closest('button'); if(!btn) return;
